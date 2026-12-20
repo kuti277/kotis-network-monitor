@@ -1,0 +1,93 @@
+<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8"><title>קותיס ניטור רשת – חוברת למשתמש</title>
+<style>
+@page{size:A4;margin:16mm 15mm 18mm}
+*{box-sizing:border-box}
+body{font-family:"Noto Sans Hebrew","Arial Hebrew",Arial,sans-serif;font-size:11pt;line-height:1.55;color:#1d1840;margin:0}
+h1{font-size:20pt;color:#4a14a8;border-bottom:3px solid #ff4e8a;padding-bottom:4px;margin:0 0 10px;page-break-after:avoid}
+h2{font-size:14pt;color:#4a14a8;margin:18px 0 6px;page-break-after:avoid}
+h3{font-size:11.5pt;margin:12px 0 4px;color:#d6246e;page-break-after:avoid}
+p{margin:5px 0}ol,ul{margin:5px 0;padding-right:22px}li{margin:3px 0}
+pre{direction:ltr;text-align:left;background:#f3f0ff;border:1px solid #cfc4f7;border-radius:6px;padding:6px 10px;font:9.5pt/1.4 "DejaVu Sans Mono",Consolas,monospace;margin:5px 0 8px;white-space:pre-wrap;word-break:break-all;page-break-inside:avoid}
+code{direction:ltr;unicode-bidi:embed;background:#f3f0ff;border-radius:4px;padding:0 4px;font:9.5pt "DejaVu Sans Mono",monospace}
+table{border-collapse:collapse;width:100%;margin:6px 0 10px;page-break-inside:avoid}th,td{border:1px solid #cfc4f7;padding:5px 8px;text-align:right;vertical-align:top}th{background:#ece6ff}
+.note{border-right:5px solid #ff8a00;background:#fff6e5;padding:6px 10px;border-radius:4px;margin:8px 0;page-break-inside:avoid}
+.warn{border-right:5px solid #e5384f;background:#fdecef;padding:6px 10px;border-radius:4px;margin:8px 0;page-break-inside:avoid}
+.ok{border-right:5px solid #12b76a;background:#e8f8f0;padding:6px 10px;border-radius:4px;margin:8px 0;page-break-inside:avoid}
+.pb{page-break-before:always}.cover{text-align:center;padding-top:60mm}.cover .logo{font-size:70pt}.cover h1{border:0;font-size:30pt}
+.blank{display:inline-block;border-bottom:1px solid #444;min-width:170px;height:1.2em}
+.chk li{list-style:none}.chk li::before{content:"☐ ";font-size:13pt}
+.step{background:#6a11cb;color:#fff;border-radius:50%;display:inline-block;width:22px;height:22px;text-align:center;line-height:22px;font-size:10pt;margin-left:6px}
+</style></head><body>
+<div class="cover"><div class="logo">🛡️</div><h1>קותיס ניטור רשת</h1>
+<p style="font-size:16pt">חוברת למשתמש: התקנה, שימוש ושמירה על המפתחות</p>
+<p style="margin-top:30mm;color:#6f6a94">github.com/kuti277/kotis-network-monitor</p></div>
+
+<h1 class="pb">1. מה זה ולמי זה מיועד</h1>
+<p>קותיס היא תוכנה שרצה על מחשב קטן בבית (Proxmox, Raspberry Pi, מחשב Linux או Windows) ומשמשת כ"שרת DNS" של הרשת. כל מכשיר ששואל "איפה נמצא האתר הזה?" עובר דרכה, ולכן אפשר לראות לאן כל מכשיר פונה, לקבל התראה, לחסום, להפנות ולהגביל זמן מסך.</p>
+<table><tr><th>היא יודעת</th><th>היא לא יודעת</th></tr>
+<tr><td><ul><li>לראות אילו אתרים ביקש כל מכשיר ומתי</li><li>התראה לטלפון על אתר או מילה מסומנים</li><li>חסימה והפניה, לפי שעות, ילד או מכשיר</li><li>מכסת זמן מסך יומית, השהיה ו"לילה טוב"</li><li>דף נחיתה למתחברים לרשת</li><li>דוחות שבועיים וחיפוש בטוח</li></ul></td>
+<td><ul><li>לראות תוכן, הודעות או סיסמאות (רק שמות אתרים)</li><li>לראות מה הוקלד</li><li>לשלוט במכשיר מחוץ לרשת הביתית</li><li>להציג הודעת חסימה בתוך אפליקציות (יופיע "אין חיבור")</li></ul></td></tr></table>
+<div class="warn"><b>שימוש אחראי:</b> המערכת מיועדת להורים שמנהלים את הרשת הביתית של ילדיהם הקטינים, ולניהול רשת שבבעלותכם. אין להשתמש בה כדי לעקוב אחרי מבוגרים או ברשת של אחרים בלי ידיעתם. מומלץ לספר לילדים שהמערכת קיימת ולנהל שיחה פתוחה לצידה.</div>
+
+<h1 class="pb">2. התקנה (בחרו דרך אחת)</h1>
+<p>הקוד נמצא ב-GitHub: <code>github.com/kuti277/kotis-network-monitor</code>. לפני הרצת סקריפט מהאינטרנט — מעיינים בו.</p>
+<h2>א. Proxmox</h2>
+<p>ב-Shell של שרת ה-Proxmox, עם כתובת פנויה ברשת והשער שלכם:</p>
+<pre>wget -O kotis-proxmox.sh https://raw.githubusercontent.com/kuti277/kotis-network-monitor/main/dist/kotis-proxmox.sh
+bash kotis-proxmox.sh 192.168.100.50/24 192.168.100.1</pre>
+<p>נוצר קונטיינר <code>network-control</code> עם הדלקה אוטומטית והתוכנה מותקנת בו.</p>
+<h2>ב. Linux / Raspberry Pi</h2>
+<pre>curl -fsSL -o kotis-install.sh https://raw.githubusercontent.com/kuti277/kotis-network-monitor/main/dist/kotis-install.sh
+sudo bash kotis-install.sh</pre>
+<h2>ג. Windows</h2>
+<p>דורש Python ו-Git for Windows, והרצה כמנהל. מומלץ פחות — המחשב חייב להיות דלוק תמיד. ההוראות המלאות בקובץ <code>INSTALL.md</code> בריפו.</p>
+<div class="note">הכתובת של השרת חייבת להיות <b>קבועה</b> (כתובת סטטית, או "שמירת כתובת" בנתב).</div>
+
+<h1 class="pb">3. הפעלה ראשונה</h1>
+<ol><li>פתחו בדפדפן <code>http://כתובת-השרת:8080</code>.</li>
+<li>היכנסו עם משתמש <b>kuti</b> וסיסמה <b>kuti</b>.</li>
+<li><b>החליפו מיד</b> סיסמה בלשונית ⚙️ הגדרות — ברירת המחדל ידועה לכולם.</li>
+<li>בנתב, בהגדרות ה-DHCP, הגדירו שה-<b>DNS</b> של הרשת הוא כתובת השרת. עד אז המערכת לא רואה כלום. אם משהו משתבש, מחזירים את ה-DNS הקודם והכול חוזר לרגיל.</li>
+<li>חברו את הטלפון ל-Wi-Fi וודאו שהוא מופיע בלשונית "מכשירים".</li></ol>
+<div class="ok">כדי שלא יעקפו, חסמו בנתב יציאה של פורט 53 (DNS) מכל מכשיר מלבד השרת.</div>
+
+<h1 class="pb">4. שימוש יומיומי</h1>
+<table><tr><th>לשונית</th><th>מה עושים</th></tr>
+<tr><td>📱 מכשירים</td><td>לוחצים על מכשיר ← נותנים שם, "שייך ל" (שם הילד), סוג ודגם. בלי שיוך, חוקים לפי ילד לא יעבדו.</td></tr>
+<tr><td>⚡ פעילות חיה</td><td>רואים בלייב לאן כל מכשיר פונה (אפשר לסנן לפי ילד). ליד כל אתר: 👁 סמן, 🚫 חסום, ↪ הפנה (מדביקים קישור או מקלידים ובוחרים מההצעות).</td></tr>
+<tr><td>🔔 התראות</td><td>כל פעם שמכשיר נכנס לאתר או מילה מסומנים.</td></tr>
+<tr><td>👁 רשימת מעקב</td><td>אתרים ומילות מפתח להתראה; הגדרת התראות לטלפון (ntfy או Telegram); זיהוי עקיפה (VPN); מכשיר חדש; מכשיר שהשתתק.</td></tr>
+<tr><td>🚫 חסימות והפניות</td><td>חסימה עם הודעה אישית (טקסט, תמונה, וידאו, שמע), לפי שעות וימים, עם פטורים. חיפוש בטוח. רשימה לבנה לגישה לרשת הפנימית.</td></tr>
+<tr><td>⏱ זמן מסך</td><td>מכסה יומית לכל ילד, "השהיה" ו"לילה טוב" בלחיצה, ואישור בקשות זמן נוסף.</td></tr>
+<tr><td>📊 דוחות</td><td>סיכום לכל ילד, דוח שבועי אוטומטי, ושמירת היסטוריה.</td></tr>
+<tr><td>📣 דף נחיתה</td><td>דף עם כיתוב ופרסומת/סרטון שמתחברים לרשת רואים לפני הגלישה.</td></tr>
+<tr><td>⚙️ הגדרות</td><td>שינוי שם משתמש וסיסמה, ובחירת כתובת ה-IP של השרת.</td></tr></table>
+<div class="note"><b>אתרי HTTPS:</b> כשאתר חסום, הדפדפן יציג לרוב "לא ניתן להתחבר" ולא את ההודעה שלכם; האתר עדיין חסום. כדי להציג הודעה בדפדפן מתקינים את התעודה של הבית במכשירי המשפחה בלבד (לשונית חסימות והפניות ← קישור התעודה).</div>
+
+<h1 class="pb">5. המפתחות והגיבוי</h1>
+<p>המערכת יוצרת "תעודה ביתית" עם מפתח מוצפן, ושומרת חוקים ונתונים במסד. כל אלה נמצאים רק על השרת:</p>
+<table><tr><th>מה</th><th>איפה</th></tr>
+<tr><td>מפתח ותעודה (<code>ca.key</code>)</td><td><code>/opt/kotis/ca/</code></td></tr>
+<tr><td>סיסמת המפתח (<code>KOTIS_CA_PASS</code>)</td><td><code>/etc/kotis.env</code></td></tr>
+<tr><td>חוקים, מכסות, מכשירים</td><td><code>/opt/kotis/kidwatch.db</code></td></tr></table>
+<div class="warn">אסור להעלות אותם ל-GitHub או לשתף אותם — ודאי לא בריפו ציבורי. מי שמחזיק במפתח ובסיסמה יכול להתחזות לאתרים במכשירים שהתקינו את התעודה.</div>
+<h2>גיבוי מוצפן</h2>
+<pre>curl -fsSL -O https://raw.githubusercontent.com/kuti277/kotis-network-monitor/main/dist/kotis-backup.sh
+sudo bash kotis-backup.sh</pre>
+<p>בוחרים סיסמת גיבוי (10 תווים ומעלה) ומתקבל קובץ מוצפן. שמרו אותו בשני מקומות (דיסק חיצוני + ענן פרטי). הקובץ המוצפן בטוח להעלאה לענן פרטי, אבל <b>סיסמת הגיבוי לא נשמרת בשום מקום</b> — רשמו אותה במנהל סיסמאות.</p>
+<h2>שחזור</h2>
+<pre>curl -fsSL -O https://raw.githubusercontent.com/kuti277/kotis-network-monitor/main/dist/kotis-restore.sh
+sudo bash kotis-install.sh
+sudo bash kotis-restore.sh קובץ-הגיבוי.tar.gz.enc</pre>
+<p>ב-Proxmox מומלץ גם גיבוי שבועי של הקונטיינר (Datacenter ← Backup) והפעלת Protection על הקונטיינר.</p>
+<p><b>עדכון גרסה:</b> מריצים שוב את פקודות ההתקנה. המפתחות והנתונים לא נמחקים.</p>
+
+<h1 class="pb">6. תקלות וחזרה לרגיל</h1>
+<table><tr><th>בעיה</th><th>פתרון</th></tr>
+<tr><td>אין אינטרנט בכל הבית</td><td>השרת כבוי. מחזירים בנתב את ה-DNS לקודם (או 1.1.1.1) — האינטרנט חוזר.</td></tr>
+<tr><td>הלוח לא נפתח</td><td>בשרת: <code>systemctl status kotis</code> ו-<code>journalctl -u kotis -n 50</code>.</td></tr>
+<tr><td>אתר חסום לא מראה הודעה</td><td>מגבלת HTTPS (ראו סעיף 4). האתר עדיין חסום.</td></tr>
+<tr><td>שכחתי סיסמה לוח</td><td>בשרת: <code>sudo systemctl stop kotis</code>, אחר כך <code>sudo python3 -c "import sqlite3;d=sqlite3.connect('/opt/kotis/kidwatch.db');d.execute('DELETE FROM settings WHERE k IN (\'admin_user\',\'admin_pass\')');d.commit()"</code>, ואז <code>sudo systemctl start kotis</code>. הכניסה חוזרת ל-kuti/kuti — החליפו מיד.</td></tr></table>
+<div class="warn" style="font-size:12.5pt"><b>כרטיס חירום:</b> 1) נכנסים להגדרות ה-DHCP בנתב. 2) מחזירים את ה-DNS לקודם: <span class="blank"></span> 3) מנתקים ומחברים מחדש את המכשירים. האינטרנט חוזר כמו לפני ההתקנה.</div>
+<p style="margin-top:12mm;color:#6f6a94">קותיס ניטור רשת · לניהול הרשת הביתית של הורים לילדיהם הקטינים בלבד.</p>
+</body></html>

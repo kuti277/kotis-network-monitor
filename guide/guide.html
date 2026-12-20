@@ -21,7 +21,7 @@ table{border-collapse:collapse;width:100%;margin:6px 0 10px;page-break-inside:av
 
 <div class="cover"><div class="logo">🛡️</div><h1>קותיס<br>מערכות הגנה מתקדמות</h1>
 <p style="font-size:16pt">מדריך התקנה והפעלה – ניטור וניהול גלישה ברשת הבית</p>
-<p style="margin-top:30mm;color:#6f6a94">גרסה: 10.12.2026<br>הקבצים: kidwatch.py · index.html · README.md</p></div>
+<p style="margin-top:30mm;color:#6f6a94">גרסה: 20.12.2026<br>הקבצים: kidwatch.py · index.html · README.md</p></div>
 
 <h1 class="pb">1. מה המערכת עושה (ומה לא)</h1>
 <p>המערכת היא "שרת DNS" ביתי. כל מכשיר ברשת שואל אותה "איפה נמצא האתר הזה?" לפני שהוא נכנס אליו, ולכן היא יכולה לראות, להתריע ולחסום.</p>
@@ -302,7 +302,61 @@ lxc.mount.entry: /dev/net/tun dev/net/tun none bind,create=file</pre></div>
 <h2>שמירת היסטוריה (כונן קטן)</h2>
 <p>לשונית "דוחות": בוחרים כמה זמן לשמור היסטוריה (7/30/90 יום / שנה / ללא הגבלה). היסטוריה ישנה נמחקת אוטומטית והמסד נשאר קטן — ההגדרות, החוקים והמכסות תמיד נשמרים.</p>
 
-<h1 class="pb">16. כרטיס חירום: איך מחזירים הכול לרגיל</h1>
+<h1 class="pb">16. התקנה מ-GitHub (Proxmox, Linux, Windows)</h1>
+<p>הקוד נמצא בריפו <code>github.com/kuti277/kotis-network-monitor</code>. מתקינים ישירות משם, ועדכון גרסה הוא הרצה חוזרת של אותן פקודות — המפתחות והנתונים לא נמחקים.</p>
+<div class="note">לפני הרצת סקריפט שהורדתם מהאינטרנט — פותחים ומעיינים בו. הסקריפטים קצרים וקריאים.</div>
+<h2>Proxmox: קונטיינר חדש בפקודה אחת</h2>
+<p>ב-Shell של שרת ה-Proxmox (לא בתוך קונטיינר), עם כתובת פנויה ברשת והשער שלכם:</p>
+<pre>wget -O kotis-proxmox.sh https://raw.githubusercontent.com/kuti277/kotis-network-monitor/main/dist/kotis-proxmox.sh
+bash kotis-proxmox.sh 192.168.100.50/24 192.168.100.1</pre>
+<p>נוצר קונטיינר <code>network-control</code> עם הדלקה אוטומטית, והתוכנה מותקנת בו. שינוי רשת/אחסון: <code>BRIDGE=vmbr1 STORAGE=local-zfs bash kotis-proxmox.sh ...</code></p>
+<h2>Linux / Raspberry Pi / Debian / Ubuntu</h2>
+<pre>curl -fsSL -o kotis-install.sh https://raw.githubusercontent.com/kuti277/kotis-network-monitor/main/dist/kotis-install.sh
+sudo bash kotis-install.sh</pre>
+<p>כתובת קבועה: <code>sudo KOTIS_IP=192.168.1.10 bash kotis-install.sh</code> · בדיקה: <code>systemctl status kotis</code> · יומן: <code>journalctl -u kotis -n 50</code></p>
+<h2>Windows 10 / 11</h2>
+<div class="warn">מחשב Windows ששמש כשרת DNS חייב להיות דלוק תמיד, בכבל, עם כתובת קבועה. עדיף Proxmox או Raspberry Pi. הוראות Windows לא נבדקו על מכונת Windows אמיתית.</div>
+<ol><li>התקינו <b>Python 3</b> (python.org, לסמן Add to PATH) ו-<b>Git for Windows</b> (כולל את <code>openssl</code>).</li>
+<li>ב-PowerShell <b>כמנהל</b>:</li></ol>
+<pre>cd C:\
+git clone https://github.com/kuti277/kotis-network-monitor kotis
+cd kotis
+$env:Path += ";C:\Program Files\Git\usr\bin"
+$pass = -join ((48..57)+(97..122) | Get-Random -Count 32 | % {[char]$_})
+[Environment]::SetEnvironmentVariable("KOTIS_CA_PASS", $pass, "Machine")
+$pass    # שמרו במנהל סיסמאות!
+New-NetFirewallRule -DisplayName Kotis -Direction Inbound -Protocol UDP -LocalPort 53 -Action Allow
+New-NetFirewallRule -DisplayName KotisWeb -Direction Inbound -Protocol TCP -LocalPort 80,443,8080,8443 -Action Allow
+python kidwatch.py --server-ip 192.168.1.10</pre>
+<p>הפעלה בכל הדלקה: משימה ב-Task Scheduler (<code>Register-ScheduledTask</code>, טריגר AtStartup, משתמש SYSTEM, הרצת <code>python.exe kidwatch.py --server-ip ...</code> בתיקייה <code>C:\kotis</code>). הפעילו מחדש את המחשב פעם אחת אחרי הגדרת הסיסמה. הפקודות המלאות בקובץ <code>INSTALL.md</code> בריפו.</p>
+<h2>אחרי ההתקנה (בכל הדרכים)</h2>
+<ol class="chk"><li>פתחו <code>http://כתובת-השרת:8080</code>, משתמש <b>kuti</b> וסיסמה <b>kuti</b>.</li><li><b>החליפו סיסמה</b> בלשונית ⚙️ הגדרות (הריפו ציבורי, ולכן ברירת המחדל ידועה לכולם).</li><li>הגדירו את ה-DNS בנתב לכתובת השרת (סעיף 8).</li><li>הריצו את הגיבוי הראשון (סעיף 17).</li></ol>
+
+<h1 class="pb">17. מפתחות, סיסמאות וגיבוי</h1>
+<h2>מה חשוב לשמור</h2>
+<table><tr><th>מה</th><th>איפה</th><th>למה חשוב</th></tr>
+<tr><td>מפתח התעודה <code>ca.key</code> + התעודה</td><td><code>/opt/kotis/ca/</code> (Windows: <code>C:\kotis\ca\</code>)</td><td>מי שמחזיק בו <b>וגם</b> יודע את הסיסמה יכול להתחזות לאתרים במכשירים שהתקינו את התעודה. הוא מוצפן.</td></tr>
+<tr><td>סיסמת המפתח <code>KOTIS_CA_PASS</code></td><td><code>/etc/kotis.env</code> (Windows: משתנה מערכת)</td><td>בלעדיה המפתח לא נפתח.</td></tr>
+<tr><td>מסד הנתונים <code>kidwatch.db</code></td><td><code>/opt/kotis/</code></td><td>חוקים, מכסות, מכשירים, היסטוריה, וגיבוב סיסמת הלוח.</td></tr>
+<tr><td>מפתח סנכרון <code>KOTIS_PEER_KEY</code></td><td><code>/etc/kotis.env</code></td><td>זהה בשני המקומות (סעיף 14).</td></tr></table>
+<div class="warn"><b>לעולם לא מעלים</b> את <code>ca/</code>, קבצי <code>.key</code>, <code>kidwatch.db</code> או <code>/etc/kotis.env</code> ל-GitHub — בייחוד לא לריפו ציבורי, גם לא מוצפנים. הריפו כבר מוגדר להתעלם מהם.</div>
+<ul><li>התקנה ועדכון <b>לא מוחקים</b> מפתחות או נתונים — הם נוגעים רק בקבצי התוכנה.</li><li>אם המפתח אבד — לא אסון: יוצרים תעודה חדשה ומתקינים אותה מחדש במכשירים; החוקים והמכסות נשארים.</li></ul>
+<h2>גיבוי מוצפן (מומלץ פעם בשבוע ואחרי שינוי גדול)</h2>
+<pre>curl -fsSL -O https://raw.githubusercontent.com/kuti277/kotis-network-monitor/main/dist/kotis-backup.sh
+curl -fsSL -O https://raw.githubusercontent.com/kuti277/kotis-network-monitor/main/dist/kotis-restore.sh
+sudo bash kotis-backup.sh</pre>
+<p>הסקריפט שואל <b>סיסמת גיבוי</b> (לפחות 10 תווים) ויוצר קובץ <code>kotis-backup-….tar.gz.enc</code> ב-<code>/root/kotis-backups</code>, מוצפן AES-256, ובו המפתחות, הסיסמאות, המסד והמדיה.</p>
+<div class="ok"><b>סיסמת הגיבוי אינה נשמרת בשום מקום.</b> שמרו אותה במנהל סיסמאות (Bitwarden / 1Password / KeePass) ובעותק מודפס בכספת. בלעדיה אי אפשר לפתוח את הגיבוי. את הקובץ המוצפן <b>בטוח להעלות</b> למקום פרטי: דיסק חיצוני, Google Drive / OneDrive פרטי, או ריפו GitHub <b>פרטי</b>. שמרו שני עותקים במקומות שונים.</div>
+<h2>שחזור (שרת חדש או אחרי תקלה)</h2>
+<pre>sudo bash kotis-install.sh
+sudo bash kotis-restore.sh kotis-backup-….tar.gz.enc</pre>
+<h2>Proxmox: הגנה נוספת</h2>
+<ul><li><b>גיבוי הקונטיינר:</b> Datacenter ← Backup ← Add. בוחרים את <code>network-control</code>, שבועי, מצב Snapshot, שמירת 4 אחרונים, ליעד על דיסק/NAS אחר.</li>
+<li><b>מניעת מחיקה בטעות:</b> בקונטיינר ← Options ← <b>Protection = Yes</b>.</li>
+<li><b>Linux:</b> הגנה על קובץ המפתח: <code>sudo chattr +i /opt/kotis/ca/ca.key</code> (ביטול: <code>-i</code>).</li></ul>
+<table><tr><th>רשימת בדיקה</th></tr><tr><td><ul class="chk"><li>סיסמת הלוח הוחלפה</li><li>סיסמת הגיבוי נשמרה במנהל סיסמאות</li><li>גיבוי ראשון נוצר והועתק למקום שני</li><li>גיבוי שבועי של הקונטיינר ב-Proxmox + Protection</li></ul></td></tr></table>
+
+<h1 class="pb">18. כרטיס חירום: איך מחזירים הכול לרגיל</h1>
 <div class="warn" style="font-size:13pt">
 <ol><li>היכנסו להגדרות ה-DHCP של הנתב / ה-Check Point.</li>
 <li>החזירו את ה-DNS למה שרשמתם בסעיף 3: <span class="blank"></span></li>
