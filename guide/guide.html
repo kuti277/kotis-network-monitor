@@ -303,32 +303,18 @@ lxc.mount.entry: /dev/net/tun dev/net/tun none bind,create=file</pre></div>
 <p>לשונית "דוחות": בוחרים כמה זמן לשמור היסטוריה (7/30/90 יום / שנה / ללא הגבלה). היסטוריה ישנה נמחקת אוטומטית והמסד נשאר קטן — ההגדרות, החוקים והמכסות תמיד נשמרים.</p>
 
 <h1 class="pb">16. התקנה מ-GitHub (Proxmox, Linux, Windows)</h1>
-<p>הקוד נמצא בריפו <code>github.com/kuti277/kotis-network-monitor</code>. מתקינים ישירות משם, ועדכון גרסה הוא הרצה חוזרת של אותן פקודות — המפתחות והנתונים לא נמחקים.</p>
-<div class="note">לפני הרצת סקריפט שהורדתם מהאינטרנט — פותחים ומעיינים בו. הסקריפטים קצרים וקריאים.</div>
-<h2>Proxmox: קונטיינר חדש בפקודה אחת</h2>
-<p>ב-Shell של שרת ה-Proxmox (לא בתוך קונטיינר), עם כתובת פנויה ברשת והשער שלכם:</p>
-<pre>wget -O kotis-proxmox.sh https://raw.githubusercontent.com/kuti277/kotis-network-monitor/main/dist/kotis-proxmox.sh
-bash kotis-proxmox.sh 192.168.100.50/24 192.168.100.1</pre>
-<p>נוצר קונטיינר <code>network-control</code> עם הדלקה אוטומטית, והתוכנה מותקנת בו. שינוי רשת/אחסון: <code>BRIDGE=vmbr1 STORAGE=local-zfs bash kotis-proxmox.sh ...</code></p>
+<div class="note">לפני הרצת סקריפט מהאינטרנט — כדאי לפתוח ולעיין בו (בתיקיית <code>dist</code> בריפו).</div>
+<p>כל התקנה היא <b>פקודה אחת</b> שמורידה ומתקינה הכול מ-GitHub — בלי להעלות קבצים למחשב. עדכון גרסה: מריצים שוב את אותה פקודה, והנתונים לא נמחקים.</p>
+<h2>Proxmox — קונטיינר חדש <code>network-control</code> עם הדלקה אוטומטית</h2>
+<p>ב-Shell של שרת ה-Proxmox (לא בתוך קונטיינר), עם כתובת פנויה והשער שלכם:</p>
+<pre>bash &lt;(wget -qO- https://raw.githubusercontent.com/kuti277/kotis-network-monitor/main/dist/kotis-proxmox.sh) 192.168.100.50/24 192.168.100.1</pre>
 <h2>Linux / Raspberry Pi / Debian / Ubuntu</h2>
-<pre>curl -fsSL -o kotis-install.sh https://raw.githubusercontent.com/kuti277/kotis-network-monitor/main/dist/kotis-install.sh
-sudo bash kotis-install.sh</pre>
-<p>כתובת קבועה: <code>sudo KOTIS_IP=192.168.1.10 bash kotis-install.sh</code> · בדיקה: <code>systemctl status kotis</code> · יומן: <code>journalctl -u kotis -n 50</code></p>
+<pre>curl -fsSL https://raw.githubusercontent.com/kuti277/kotis-network-monitor/main/dist/kotis-install.sh | sudo bash</pre>
+<p>כתובת קבועה: <code>curl -fsSL https://raw.githubusercontent.com/kuti277/kotis-network-monitor/main/dist/kotis-install.sh | sudo KOTIS_IP=192.168.1.10 bash</code></p>
 <h2>Windows 10 / 11</h2>
-<div class="warn">מחשב Windows ששמש כשרת DNS חייב להיות דלוק תמיד, בכבל, עם כתובת קבועה. עדיף Proxmox או Raspberry Pi. הוראות Windows לא נבדקו על מכונת Windows אמיתית.</div>
-<ol><li>התקינו <b>Python 3</b> (python.org, לסמן Add to PATH) ו-<b>Git for Windows</b> (כולל את <code>openssl</code>).</li>
-<li>ב-PowerShell <b>כמנהל</b>:</li></ol>
-<pre>cd C:\
-git clone https://github.com/kuti277/kotis-network-monitor kotis
-cd kotis
-$env:Path += ";C:\Program Files\Git\usr\bin"
-$pass = -join ((48..57)+(97..122) | Get-Random -Count 32 | % {[char]$_})
-[Environment]::SetEnvironmentVariable("KOTIS_CA_PASS", $pass, "Machine")
-$pass    # שמרו במנהל סיסמאות!
-New-NetFirewallRule -DisplayName Kotis -Direction Inbound -Protocol UDP -LocalPort 53 -Action Allow
-New-NetFirewallRule -DisplayName KotisWeb -Direction Inbound -Protocol TCP -LocalPort 80,443,8080,8443 -Action Allow
-python kidwatch.py --server-ip 192.168.1.10</pre>
-<p>הפעלה בכל הדלקה: משימה ב-Task Scheduler (<code>Register-ScheduledTask</code>, טריגר AtStartup, משתמש SYSTEM, הרצת <code>python.exe kidwatch.py --server-ip ...</code> בתיקייה <code>C:\kotis</code>). הפעילו מחדש את המחשב פעם אחת אחרי הגדרת הסיסמה. הפקודות המלאות בקובץ <code>INSTALL.md</code> בריפו.</p>
+<p>ב-PowerShell <b>כמנהל</b> (Run as administrator):</p>
+<pre>irm https://raw.githubusercontent.com/kuti277/kotis-network-monitor/main/dist/kotis-windows.ps1 | iex</pre>
+<p>מתקין Python ו-Git דרך winget אם חסרים, מוריד ל-<code>C:\kotis</code>, פותח חומת אש ויוצר משימה שעולה בכל הדלקה. המחשב חייב להיות דלוק תמיד, בכבל ועם כתובת קבועה. הסקריפט לא נוסה על מחשב Windows אמיתי.</p>
 <h2>אחרי ההתקנה (בכל הדרכים)</h2>
 <ol class="chk"><li>פתחו <code>http://כתובת-השרת:8080</code>, משתמש <b>kuti</b> וסיסמה <b>kuti</b>.</li><li><b>החליפו סיסמה</b> בלשונית ⚙️ הגדרות (הריפו ציבורי, ולכן ברירת המחדל ידועה לכולם).</li><li>הגדירו את ה-DNS בנתב לכתובת השרת (סעיף 8).</li><li>הריצו את הגיבוי הראשון (סעיף 17).</li></ol>
 

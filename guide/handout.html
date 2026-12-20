@@ -30,18 +30,18 @@ table{border-collapse:collapse;width:100%;margin:6px 0 10px;page-break-inside:av
 <div class="warn"><b>שימוש אחראי:</b> המערכת מיועדת להורים שמנהלים את הרשת הביתית של ילדיהם הקטינים, ולניהול רשת שבבעלותכם. אין להשתמש בה כדי לעקוב אחרי מבוגרים או ברשת של אחרים בלי ידיעתם. מומלץ לספר לילדים שהמערכת קיימת ולנהל שיחה פתוחה לצידה.</div>
 
 <h1 class="pb">2. התקנה (בחרו דרך אחת)</h1>
-<p>הקוד נמצא ב-GitHub: <code>github.com/kuti277/kotis-network-monitor</code>. לפני הרצת סקריפט מהאינטרנט — מעיינים בו.</p>
-<h2>א. Proxmox</h2>
-<p>ב-Shell של שרת ה-Proxmox, עם כתובת פנויה ברשת והשער שלכם:</p>
-<pre>wget -O kotis-proxmox.sh https://raw.githubusercontent.com/kuti277/kotis-network-monitor/main/dist/kotis-proxmox.sh
-bash kotis-proxmox.sh 192.168.100.50/24 192.168.100.1</pre>
-<p>נוצר קונטיינר <code>network-control</code> עם הדלקה אוטומטית והתוכנה מותקנת בו.</p>
-<h2>ב. Linux / Raspberry Pi</h2>
-<pre>curl -fsSL -o kotis-install.sh https://raw.githubusercontent.com/kuti277/kotis-network-monitor/main/dist/kotis-install.sh
-sudo bash kotis-install.sh</pre>
-<h2>ג. Windows</h2>
-<p>דורש Python ו-Git for Windows, והרצה כמנהל. מומלץ פחות — המחשב חייב להיות דלוק תמיד. ההוראות המלאות בקובץ <code>INSTALL.md</code> בריפו.</p>
-<div class="note">הכתובת של השרת חייבת להיות <b>קבועה</b> (כתובת סטטית, או "שמירת כתובת" בנתב).</div>
+<p>כל התקנה היא <b>פקודה אחת</b> שמורידה ומתקינה הכול מ-GitHub — בלי להעלות קבצים למחשב. עדכון גרסה: מריצים שוב את אותה פקודה, והנתונים לא נמחקים.</p>
+<h2>Proxmox — קונטיינר חדש <code>network-control</code> עם הדלקה אוטומטית</h2>
+<p>ב-Shell של שרת ה-Proxmox (לא בתוך קונטיינר), עם כתובת פנויה והשער שלכם:</p>
+<pre>bash &lt;(wget -qO- https://raw.githubusercontent.com/kuti277/kotis-network-monitor/main/dist/kotis-proxmox.sh) 192.168.100.50/24 192.168.100.1</pre>
+<h2>Linux / Raspberry Pi / Debian / Ubuntu</h2>
+<pre>curl -fsSL https://raw.githubusercontent.com/kuti277/kotis-network-monitor/main/dist/kotis-install.sh | sudo bash</pre>
+<p>כתובת קבועה: <code>curl -fsSL https://raw.githubusercontent.com/kuti277/kotis-network-monitor/main/dist/kotis-install.sh | sudo KOTIS_IP=192.168.1.10 bash</code></p>
+<h2>Windows 10 / 11</h2>
+<p>ב-PowerShell <b>כמנהל</b> (Run as administrator):</p>
+<pre>irm https://raw.githubusercontent.com/kuti277/kotis-network-monitor/main/dist/kotis-windows.ps1 | iex</pre>
+<p>מתקין Python ו-Git דרך winget אם חסרים, מוריד ל-<code>C:\kotis</code>, פותח חומת אש ויוצר משימה שעולה בכל הדלקה. המחשב חייב להיות דלוק תמיד, בכבל ועם כתובת קבועה. הסקריפט לא נוסה על מחשב Windows אמיתי.</p>
+<div class="note">הכתובת של השרת חייבת להיות <b>קבועה</b>. לפני הרצת סקריפט מהאינטרנט — כדאי לעיין בו.</div>
 
 <h1 class="pb">3. הפעלה ראשונה</h1>
 <ol><li>פתחו בדפדפן <code>http://כתובת-השרת:8080</code>.</li>

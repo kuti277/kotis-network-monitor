@@ -1,4 +1,40 @@
-# קותיס מערכות הגנה מתקדמות – לוח בקרה לרשת הבית
+# קותיס ניטור רשת
+
+ניטור וניהול גלישה לרשת הביתית של הורים: שרת DNS + לוח בקרה. רואים לאן כל מכשיר פונה, מקבלים התראות, חוסמים ומפנים אתרים, מגבילים זמן מסך ומציגים דף נחיתה. מיועד להורים שמנהלים את הרשת הביתית של ילדיהם הקטינים.
+
+## התקנה בפקודה אחת (בלי להעלות קבצים)
+
+מריצים פקודה אחת, והיא מורידה ומתקינה הכול מ-GitHub. הלוח יהיה ב-`http://כתובת-השרת:8080`, משתמש `kuti` וסיסמה `kuti` — **להחליף מיד** בלשונית ⚙️ הגדרות.
+
+### Proxmox — יוצר קונטיינר חדש `network-control` עם הדלקה אוטומטית
+ב-Shell של שרת ה-Proxmox (לא בתוך קונטיינר), עם כתובת פנויה ברשת והשער שלכם:
+```bash
+bash <(wget -qO- https://raw.githubusercontent.com/kuti277/kotis-network-monitor/main/dist/kotis-proxmox.sh) 192.168.100.50/24 192.168.100.1
+```
+בלי כתובת (DHCP): `bash <(wget -qO- https://raw.githubusercontent.com/kuti277/kotis-network-monitor/main/dist/kotis-proxmox.sh)` — ואז חובה לשמור את הכתובת בנתב.
+
+### Linux / Raspberry Pi / Debian / Ubuntu
+```bash
+curl -fsSL https://raw.githubusercontent.com/kuti277/kotis-network-monitor/main/dist/kotis-install.sh | sudo bash
+```
+עם כתובת קבועה: `curl -fsSL https://raw.githubusercontent.com/kuti277/kotis-network-monitor/main/dist/kotis-install.sh | sudo KOTIS_IP=192.168.1.10 bash`
+מותקן ל-`/opt/kotis` כשירות `kotis` שעולה אוטומטית.
+
+### Windows 10 / 11
+ב-PowerShell **כמנהל**:
+```powershell
+irm https://raw.githubusercontent.com/kuti277/kotis-network-monitor/main/dist/kotis-windows.ps1 | iex
+```
+מתקין Python ו-Git (דרך winget) אם חסרים, מוריד את התוכנה ל-`C:\kotis`, פותח את חומת האש ויוצר משימה שעולה בכל הדלקה. המחשב חייב להיות דלוק תמיד, בכבל ועם כתובת קבועה — עדיף Proxmox או Raspberry Pi. סקריפט Windows עדיין לא נוסה על מחשב Windows אמיתי.
+
+### אחרי ההתקנה
+1. פתחו את הלוח והחליפו את הסיסמה.
+2. בנתב, בהגדרות ה-DHCP, הגדירו שה-DNS הוא כתובת השרת (בלי זה המערכת לא רואה כלום; להחזרה — מחזירים את ה-DNS הקודם).
+3. **עדכון גרסה:** מריצים שוב את אותה פקודה. הנתונים (`kidwatch.db`, התעודה) לא נמחקים.
+
+> לפני הרצת סקריפט מהאינטרנט — מומלץ לפתוח ולעיין בו (`dist/`). פרטים נוספים, גיבוי וחלופות: [INSTALL.md](INSTALL.md) · מדריך מודפס: [guide/Kotis-Guide.pdf](guide/Kotis-Guide.pdf) · חוברת קצרה: [guide/Kotis-Handout.pdf](guide/Kotis-Handout.pdf)
+
+---
 
 ## הרצה (על מחשב/Raspberry Pi שמחובר בכבל לנתב, עם כתובת IP קבועה)
     sudo python3 kidwatch.py            # DNS על פורט 53, לוח בקרה על :8080

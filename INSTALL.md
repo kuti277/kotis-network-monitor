@@ -13,8 +13,7 @@
 ב-Shell של שרת ה-Proxmox (לא בתוך קונטיינר). מחליפים בכתובת פנויה ובשער שלכם:
 
 ```bash
-wget -O kotis-proxmox.sh https://raw.githubusercontent.com/kuti277/kotis-network-monitor/main/dist/kotis-proxmox.sh
-bash kotis-proxmox.sh 192.168.100.50/24 192.168.100.1
+bash <(wget -qO- https://raw.githubusercontent.com/kuti277/kotis-network-monitor/main/dist/kotis-proxmox.sh) 192.168.100.50/24 192.168.100.1
 ```
 
 נוצר קונטיינר `network-control` עם הדלקה אוטומטית (Start at boot), והתוכנה מותקנת ופועלת בו.
@@ -24,50 +23,25 @@ bash kotis-proxmox.sh 192.168.100.50/24 192.168.100.1
 ## ב. Linux / Raspberry Pi / קונטיינר (Debian, Ubuntu)
 
 ```bash
-curl -fsSL -o kotis-install.sh https://raw.githubusercontent.com/kuti277/kotis-network-monitor/main/dist/kotis-install.sh
-sudo bash kotis-install.sh
+curl -fsSL https://raw.githubusercontent.com/kuti277/kotis-network-monitor/main/dist/kotis-install.sh | sudo bash
 ```
 
-עם כתובת קבועה ידועה: `sudo KOTIS_IP=192.168.1.10 bash kotis-install.sh`
+עם כתובת קבועה ידועה: `curl -fsSL https://raw.githubusercontent.com/kuti277/kotis-network-monitor/main/dist/kotis-install.sh | sudo KOTIS_IP=192.168.1.10 bash`
 מותקן ל-`/opt/kotis`, שירות `kotis` שעולה אוטומטית. בדיקה: `systemctl status kotis`, יומן: `journalctl -u kotis -n 50`.
 
 **עדכון גרסה:** מריצים שוב את אותן שתי פקודות. הן מחליפות רק את קבצי התוכנה — המפתחות, המסד, החוקים והמדיה לא נמחקים.
 
 ## ג. Windows 10 / 11
 
-> חשוב: מחשב Windows שמשמש שרת DNS חייב להיות דלוק תמיד, מחובר בכבל, עם כתובת IP קבועה. מומלץ יותר Proxmox/Raspberry Pi. הוראות Windows לא נבדקו על מכונת Windows אמיתית.
+> המחשב חייב להיות דלוק תמיד, בכבל ועם כתובת קבועה. עדיף Proxmox או Raspberry Pi. הסקריפט לא נוסה על מחשב Windows אמיתי.
 
-1. התקינו **Python 3** מ-https://www.python.org/downloads/ (סמנו Add python.exe to PATH).
-2. התקינו **Git for Windows** מ-https://git-scm.com/download/win — הוא כולל את `openssl` שהמערכת צריכה ליצירת תעודה.
-3. ב-PowerShell **כמנהל (Run as administrator)**:
+ב-PowerShell **כמנהל** (Run as administrator), פקודה אחת:
 
 ```powershell
-cd C:\
-git clone https://github.com/kuti277/kotis-network-monitor kotis
-cd kotis
-$env:Path += ";C:\Program Files\Git\usr\bin"
-$pass = -join ((48..57)+(97..122) | Get-Random -Count 32 | % {[char]$_})
-[Environment]::SetEnvironmentVariable("KOTIS_CA_PASS", $pass, "Machine")
-$pass   # <- העתיקו ושמרו במנהל סיסמאות! זו סיסמת מפתח התעודה
-New-NetFirewallRule -DisplayName "Kotis" -Direction Inbound -Protocol UDP -LocalPort 53 -Action Allow
-New-NetFirewallRule -DisplayName "Kotis web" -Direction Inbound -Protocol TCP -LocalPort 80,443,8080,8443 -Action Allow
-python kidwatch.py --server-ip 192.168.1.10
+irm https://raw.githubusercontent.com/kuti277/kotis-network-monitor/main/dist/kotis-windows.ps1 | iex
 ```
 
-(מחליפים את `192.168.1.10` בכתובת המחשב.) אם פורט 53 תפוס — כבו שיתוף אינטרנט (ICS) או Hyper-V NAT.
-
-4. הפעלה אוטומטית בכל הדלקה (עדיין כמנהל):
-
-```powershell
-$a = New-ScheduledTaskAction -Execute "python.exe" -Argument "kidwatch.py --server-ip 192.168.1.10" -WorkingDirectory "C:\kotis"
-$t = New-ScheduledTaskTrigger -AtStartup
-Register-ScheduledTask -TaskName "קותיס ניטור רשת" -Action $a -Trigger $t -User "SYSTEM" -RunLevel Highest
-```
-
-כדי שהמשימה תראה את משתנה הסביבה, הפעילו את המחשב מחדש פעם אחת אחרי הגדרת `KOTIS_CA_PASS`.
-עדכון: `cd C:\kotis ; git pull` ואז הפעלה מחדש של המשימה. (המפתחות והמסד לא נמצאים ב-git ולא נמחקים.)
-
----
+מתקין Python ו-Git דרך winget אם חסרים, מוריד את התוכנה ל-`C:\kotis`, פותח חומת אש ויוצר משימה שעולה בכל הדלקה. כתובת ידנית: `$env:KOTIS_IP="192.168.1.10"` לפני הפקודה. עדכון: להריץ שוב.
 
 ## ד. גיבוי
 
