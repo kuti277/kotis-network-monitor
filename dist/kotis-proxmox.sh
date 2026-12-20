@@ -7,7 +7,10 @@ set -e
 NAME=network-control; IPCIDR=${1:-dhcp}; GW=$2; BRIDGE=${BRIDGE:-vmbr0}; STORAGE=${STORAGE:-local-lvm}; TSTORE=${TSTORE:-local}
 HERE=$(cd "$(dirname "$0")" && pwd)
 command -v pct >/dev/null || { echo "הסקריפט הזה רץ רק על שרת Proxmox"; exit 1; }
-[ -f "$HERE/kotis-install.sh" ] || { echo "חסר kotis-install.sh ליד הסקריפט"; exit 1; }
+if [ ! -f "$HERE/kotis-install.sh" ]; then
+  echo "מוריד את kotis-install.sh מ-GitHub ..."
+  curl -fsSL -o "$HERE/kotis-install.sh" https://raw.githubusercontent.com/kuti277/kotis-network-monitor/main/dist/kotis-install.sh || { echo "ההורדה נכשלה"; exit 1; }
+fi
 if pct list | awk '{print $NF}' | grep -qx "$NAME"; then echo "כבר קיים קונטיינר בשם $NAME — לא נוצר חדש"; exit 1; fi
 pvesm status | awk '{print $1}' | grep -qx "$STORAGE" || STORAGE=$(pvesm status -content rootdir | awk 'NR==2{print $1}')
 ID=$(pvesh get /cluster/nextid)
