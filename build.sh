@@ -10,7 +10,7 @@ cat <<'HDR'
 set -e
 # הרצה בצינור (curl | bash): הסקריפט אינו קובץ, לכן מורידים את עצמו לקובץ זמני ומריצים משם
 if [ ! -f "$0" ]; then
-  T=$(mktemp); curl -fsSL https://raw.githubusercontent.com/kuti277/kotis-network-monitor/main/dist/kotis-install.sh -o "$T" && exec bash "$T" "$@"
+  T=$(mktemp); curl -fsSL https://raw.githubusercontent.com/kuti277/kotis-network-monitor/main/dist/kotis-install.sh -o "$T" && { [ -t 0 ] || cat >/dev/null; exec bash "$T" "$@"; }
   echo "ההורדה נכשלה"; exit 1
 fi
 [ "$(id -u)" = 0 ] || { echo "יש להריץ כ-root (sudo bash $0)"; exit 1; }
