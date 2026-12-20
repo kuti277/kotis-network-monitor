@@ -1,0 +1,303 @@
+<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>קותיס מערכות הגנה מתקדמות</title>
+<style>
+:root{--ink:#1d1840;--mut:#6f6a94;--line:#e6e1fb;--p:#6a11cb;--p2:#2575fc;--pink:#ff4e8a;--ok:#12b76a;--warn:#ff8a00;--bad:#e5384f}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,Segoe UI,Arial;background:linear-gradient(180deg,#f1ecff,#eaf3ff 40%,#fff4f8);color:var(--ink);min-height:100vh}
+header{background:linear-gradient(115deg,#1b1464,#6a11cb 50%,#ff4e8a);color:#fff;padding:16px 26px;display:flex;gap:18px;align-items:center;flex-wrap:wrap;box-shadow:0 6px 24px #6a11cb44}
+.brand{display:flex;align-items:center;gap:12px}.brand svg{filter:drop-shadow(0 2px 6px #0006)}.brand b{font-size:26px;letter-spacing:.5px;display:block;line-height:1.1}.brand span{font-size:13.5px;opacity:.9}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin-right:auto}nav button{background:#ffffff1f;border:0;color:#fff;font-size:14.5px;padding:8px 15px;border-radius:999px;cursor:pointer;position:relative}
+nav button.on{background:#fff;color:var(--p);font-weight:700}nav .bd{position:absolute;top:-6px;left:-4px;background:var(--bad);color:#fff;border-radius:999px;font-size:11px;padding:0 6px;min-width:18px}
+main{padding:20px;max-width:1350px;margin:auto}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:18px}
+.st{border-radius:18px;padding:16px 18px;color:#fff;box-shadow:0 8px 20px #0002}.st b{font-size:32px;display:block;line-height:1.1}.st span{opacity:.95;font-size:13.5px}
+.s1{background:linear-gradient(135deg,#12b76a,#0ea5a5)}.s2{background:linear-gradient(135deg,#ff8a00,#ff4e8a)}.s3{background:linear-gradient(135deg,#e5384f,#a4137c)}.s4{background:linear-gradient(135deg,#2575fc,#6a11cb)}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:auto;box-shadow:0 6px 18px #6a11cb14}
+table{border-collapse:collapse;width:100%}th,td{padding:10px 12px;text-align:right;border-bottom:1px solid #f0ecfd;white-space:nowrap}
+th{background:linear-gradient(90deg,#f4efff,#eaf3ff);color:#4a3f9e;font-weight:700;font-size:13px}
+tr.row{cursor:pointer}tr.row:hover{background:#f6f1ff}tr.hot{background:#fff4e0}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#b6b2cf;margin-left:6px}.dot.on{background:var(--ok);box-shadow:0 0 0 4px #12b76a33}
+.mut{color:var(--mut);font-size:13px}.mono{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;direction:ltr;display:inline-block}
+td.mono{display:table-cell}.pill{border-radius:999px;padding:2px 10px;font-size:12px;color:#fff;display:inline-block}.pk{background:var(--pink)}.pb{background:var(--bad)}.pw{background:var(--warn)}.pp{background:var(--p)}.pg{background:#12b76a}
+button.b,input,select,textarea{font:inherit;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink)}textarea{width:100%;min-height:70px}
+button.b{cursor:pointer;color:#fff;border:0;background:linear-gradient(90deg,var(--p),var(--p2))}button.b.g{background:#f1ecff;color:var(--p)}button.b.w{background:linear-gradient(90deg,#ff8a00,#ffb020)}button.b.r{background:linear-gradient(90deg,#e5384f,#ff4e8a)}button.b.s{padding:3px 10px;font-size:12.5px;border-radius:999px}
+#panel{position:fixed;inset:0 auto 0 0;width:min(660px,100%);background:#fff;box-shadow:6px 0 30px #1b146455;transform:translateX(-105%);transition:.25s;overflow:auto;padding:20px;z-index:20}#panel.open{transform:none}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.grid label,.f label{display:block;font-size:12px;color:var(--mut);margin-bottom:2px}.grid input,.f input,.f select{width:100%}
+h3{margin:20px 0 8px;color:var(--p)}.tools{display:flex;gap:8px;margin:12px 0;flex-wrap:wrap;align-items:center}
+.hint{background:#fff7e6;border:1px solid #ffd99a;border-radius:14px;padding:10px 14px;margin-bottom:14px;font-size:13.5px}
+#toasts{position:fixed;top:14px;left:14px;z-index:60;display:flex;flex-direction:column;gap:10px;width:340px;max-width:92vw}
+.toast{background:linear-gradient(135deg,#ff8a00,#ff4e8a);color:#fff;border-radius:16px;padding:12px 16px;box-shadow:0 10px 30px #0004;animation:in .3s;cursor:pointer}.toast b{display:block;font-size:16px}
+@keyframes in{from{transform:translateX(-30px);opacity:0}}
+#modal{position:fixed;inset:0;background:#1b146488;display:none;place-items:center;z-index:50}#modal.open{display:grid}
+.mb{background:#fff;border-radius:22px;padding:22px;width:min(560px,94vw);max-height:92vh;overflow:auto}.f{margin:10px 0}
+input[type=checkbox]{width:auto!important;padding:0}video,audio{max-width:100%;margin-top:6px;border-radius:12px}
+</style></head><body>
+<header>
+<div class="brand"><svg width="46" height="46" viewBox="0 0 48 48"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7df9ff"/><stop offset="1" stop-color="#ff9ad5"/></linearGradient></defs><path d="M24 3 6 10v13c0 11 8 19 18 22 10-3 18-11 18-22V10z" fill="url(#g)"/><path d="m15 24 7 7 12-14" fill="none" stroke="#1b1464" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<div><b>קותיס</b><span>מערכות הגנה מתקדמות</span></div></div>
+<nav><button id="n-dev" class="on" onclick="tab('dev')">📱 מכשירים</button><button id="n-live" onclick="tab('live')">⚡ פעילות חיה</button><button id="n-alerts" onclick="tab('alerts')">🔔 התראות<span class="bd" id="bd" hidden>0</span></button><button id="n-watch" onclick="tab('watch')">👁 רשימת מעקב</button><button id="n-rules" onclick="tab('rules')">🚫 חסימות והפניות</button><button id="n-limits" onclick="tab('limits')">⏱ זמן מסך</button><button id="n-report" onclick="tab('report')">📊 דוחות</button><button id="n-portal" onclick="tab('portal')">📣 דף נחיתה</button><button id="n-settings" onclick="tab('settings')">⚙️ הגדרות</button></nav></header>
+<main>
+<div class="stats"><div class="st s1"><b id="s-on">–</b><span>מכשירים מחוברים</span></div><div class="st s2"><b id="s-al">–</b><span>התראות היום</span></div><div class="st s3"><b id="s-bl">–</b><span>ניסיונות שנחסמו היום</span></div><div class="st s4"><b id="s-wa">–</b><span>פריטים ברשימת מעקב</span></div></div>
+
+<div id="dev"><div class="tools"><button class="b" onclick="addDev()">+ הוסף מכשיר ידנית</button><span class="mut">לחיצה על שורה: היסטוריה, שיוך שם, סימון, חסימה והפניה.</span></div>
+<div class="card"><table><thead><tr><th>מצב</th><th>שם</th><th>שייך ל</th><th>סוג מכשיר</th><th>דגם / יצרן</th><th>כתובות</th><th>התחברויות</th><th>נראה לאחרונה</th><th>אתר אחרון</th></tr></thead><tbody id="devs"></tbody></table></div><div id="peerbox"></div></div>
+<div id="live" hidden>
+<div class="tools"><label>הצג:</label><select id="lv-f" onchange="live()"><option value="">כל המכשירים</option></select>
+<label style="margin-right:10px"><input type="checkbox" id="lv-auto" checked> רענון אוטומטי (2 שׁנ')</label>
+<span id="lv-cnt" class="mut"></span></div>
+<div class="card"><table><thead><tr><th>זמן</th><th>מכשיר</th><th>אתר</th><th>פעולה</th><th></th></tr></thead><tbody id="lv"></tbody></table></div></div>
+<div id="alerts" hidden><div class="card"><table><thead><tr><th>זמן</th><th>מכשיר</th><th>שייך ל</th><th>אתר שנפתח</th><th>התאמה במאגר</th></tr></thead><tbody id="al"></tbody></table></div></div>
+<div id="watch" hidden>
+<div class="hint">אתרים או שמות/מילים ברשימה יקפיצו התראה מיד כשמכשיר כלשהו פונה אליהם. <b>אתר</b> – דומיין מדויק (כולל תתי-דומיינים). <b>מילת מפתח</b> – מופיעה בכל שם אתר (למשל "casino"). המערכת רואה שמות אתרים בלבד, לא מילים שהוקלדו בתוך גוגל או באפליקציה (מוצפן).</div>
+<div class="card" style="padding:16px;margin-bottom:14px;border:2px solid #ffd99a"><b style="color:var(--p)">📲 התראה לטלפון כשנכנסים לאתר מסומן</b>
+<div class="mut" style="margin:6px 0">בחרו ערוץ אחד או שניים. ההודעה עוברת דרך השירות שבחרתם (שם המכשיר/הבן והאתר). בחרו שם נושא ארוך ואקראי כדי שאחרים לא יוכלו להירשם אליו, או הפעילו שרת ntfy ביתי.</div>
+<div class="grid"><div><label>ntfy – כתובת שרת</label><input id="n-srv" style="direction:ltr"></div><div><label>ntfy – שם נושא (Topic)</label><div style="display:flex;gap:6px"><input id="n-top" style="direction:ltr"><button class="b s g" onclick="$('#n-top').value='kotis-'+Math.random().toString(36).slice(2,12)+Math.random().toString(36).slice(2,8)">אקראי</button></div></div>
+<div><label>Telegram – Bot token <span id="n-tset"></span></label><input id="n-tk" style="direction:ltr" placeholder="השאירו ריק כדי לא לשנות"></div><div><label>Telegram – Chat ID</label><input id="n-chat" style="direction:ltr"></div></div>
+<label style="font-size:14px"><input type="checkbox" id="n-det"> לכלול שם האתר בהודעה (אחרת: "נפתח אתר מרשימת המעקב")</label>
+<div class="tools"><button class="b" onclick="saveNotify()">שמור</button><button class="b w" onclick="testNotify()">שלח הודעת בדיקה</button><span class="mut" id="n-res"></span></div>
+<div class="mut">ntfy: התקינו את אפליקציית ntfy (Android/iPhone) והירשמו לאותו Topic. Telegram: צרו בוט מול @BotFather, שלחו לו הודעה, והזינו את ה-token ואת ה-Chat ID שלכם.</div></div>
+<div class="tools"><input id="w-p" placeholder="אתר או מילה" style="direction:ltr"><select id="w-k"><option value="domain">אתר</option><option value="keyword">מילת מפתח</option></select><input id="w-l" placeholder="תיאור (לא חובה)"><button class="b w" onclick="addWatch()">+ הוסף למעקב</button></div>
+<div class="card" style="padding:16px;margin:14px 0;border:2px solid #ffc9b0"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px"><b style="color:var(--p)">🛡 זיהוי ניסיונות עקיפה (VPN / DNS חלופי)</b>
+<select id="bp-mode" onchange="bpSave()"><option value="0">כבוי</option><option value="1">התראה בלבד</option><option value="2">התראה + חסימה</option></select></div>
+<div class="mut" style="margin:6px 0">כשמכשיר מנסה להשתמש ב-VPN, ב-Tor או ב-DNS מוצפן חלופי כדי לעקוף את המערכת — תישלח התראה (ובמצב "חסימה" גם ייחסם). מבוסס על רשימת שירותים ידועים; ילד מתוחכם עדיין עשוי למצוא דרך, לכן השאירו גם את חסימת פורט 53 בנתב.</div><label style="font-size:14px;display:block;margin-top:8px"><input type="checkbox" id="nd-on" onchange="ndSave()"> 📶 התראה כשמכשיר חדש מתחבר לרשת</label>
+<label style="font-size:14px;display:block;margin-top:8px"><input type="checkbox" id="sl-on" onchange="slSave()"> 🔕 התראה כשמכשיר "משתתק" — מחובר לרשת אך הפסיק לשאול את השרת (סימן אפשרי ל-DNS אחר/VPN) <span style="white-space:nowrap">אחרי <input type="number" id="sl-min" min="5" max="240" style="width:62px" onchange="slSave()"> דק'</span></label>
+<div class="mut" style="margin:6px 0">שימו לב: מכשיר יכול להיות מחובר ופשוט לא לגלוש, לכן ייתכנו התראות שווא. המערכת מתריעה רק על מכשיר שכבר שאל את השרת בעבר ואז נדם. הפטורים למטה חלים גם כאן.</div>
+<div class="f"><label>פטורים (למשל מכשירי ההורים שמשתמשים ב-VPN לעבודה)</label><div id="bp-ex" style="max-height:100px;overflow:auto;border:1px solid var(--line);border-radius:12px;padding:6px 10px"></div></div></div>
+<div class="card"><table><thead><tr><th>פריט</th><th>סוג</th><th>תיאור</th><th></th></tr></thead><tbody id="wl"></tbody></table></div></div>
+<div id="limits" hidden>
+<div id="reqbox"></div>
+<div class="card" style="padding:16px;margin-bottom:14px;border:2px solid #cdbdf7"><b style="color:var(--p)">⚡ פעולות מהירות</b>
+<div class="tools" style="margin:8px 0"><label style="font-size:14px">על: <select id="qk-sc"></select></label>
+<button class="b w" onclick="quick('pause',30)">⏸ השהה 30 דק׳</button><button class="b w" onclick="quick('pause',60)">⏸ השהה שעה</button><button class="b r" onclick="quick('pause',0)">⛔ השהה עד שאבטל</button>
+<button class="b" style="background:linear-gradient(90deg,#1b1464,#6a11cb)" onclick="quick('goodnight',0,true)">🌙 לילה טוב (21:00–06:30)</button>
+<button class="b g" onclick="quick('resume')">▶ בטל השהיה</button></div>
+<div id="qk-st" class="mut"></div></div>
+<div class="hint">מכסת גלישה יומית לכל ילד (סכום כל המכשירים שלו) או למכשיר. כשהמכסה נגמרת – הגלישה נחסמת עד חצות, מלבד אתרים מותרים (למשל לימודים), ומוצגת הודעה שתבחרו. <b>זו הערכה:</b> המערכת סופרת דקות שבהן נעשתה גלישה פעילה ברשת הבית, ולא את הזמן שהמסך דלוק. שימוש מחוץ לרשת הבית (נתונים סלולריים) לא נספר.</div>
+<div class="tools"><button class="b" onclick="limitDlg()">+ מכסה חדשה</button></div><div id="lm" class="stats" style="grid-template-columns:repeat(auto-fill,minmax(330px,1fr))"></div></div>
+<div id="report" hidden>
+<div class="tools"><label>תקופה: <select id="rp-days" onchange="reportLoad()"><option value="7">7 ימים</option><option value="30">30 יום</option><option value="1">היום</option></select></label>
+<button class="b w" onclick="reportSend()">📲 שלח דוח לטלפון</button><span class="mut" id="rp-res"></span></div>
+<div class="card" style="padding:14px;margin-bottom:14px;border:2px solid #cfe0ff"><label style="font-size:14px"><input type="checkbox" id="rp-wk" onchange="reportCfg()"> שלח דוח שבועי אוטומטי לטלפון</label>
+<span id="rp-wkw" class="tools" style="display:none;margin-top:6px">ביום <select id="rp-wd" onchange="reportCfg()"></select> בשעה <select id="rp-wh" onchange="reportCfg()"></select></span>
+<div class="mut">הדוח נשלח דרך אותם ערוצי התראה (ntfy/Telegram) שבלשונית "רשימת מעקב".</div>
+<hr style="border:0;border-top:1px solid var(--line);margin:12px 0"><label style="font-size:14px">🗄 שמירת היסטוריה: <select id="rp-ret" onchange="reportCfg()"><option value="7">7 ימים</option><option value="30">30 יום</option><option value="90">90 יום</option><option value="365">שנה</option><option value="0">ללא הגבלה</option></select></label>
+<div class="mut">היסטוריה ישנה יותר נמחקת אוטומטית — שומר על מסד נתונים קטן בכונן קטן. (ההיסטוריה בלבד; ההגדרות נשמרות.)</div></div>
+<div id="rp" class="stats" style="grid-template-columns:repeat(auto-fill,minmax(360px,1fr))"></div></div>
+<div id="portal" hidden>
+<div class="hint">דף נחיתה: מכשיר שמתחבר לרשת (Wi-Fi או כבל) יראה קודם את הדף שלכם — כותרת, טקסט, תמונה/סרטון/פרסומת — ורק אחרי לחיצה על כפתור האישור יקבל גלישה. ברוב הטלפונים הדף קופץ לבד ("התחברות לרשת"). באתרי HTTPS לפני האישור הדפדפן יציג שגיאת חיבור במקום הדף — לכן פותחים את חלון ההתחברות או כל אתר http.</div>
+<div class="card" style="padding:16px;margin-bottom:14px;border:2px solid #ffc9e0">
+<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px"><b style="color:var(--p)">📣 דף נחיתה למתחברים</b><label style="font-size:14px"><input type="checkbox" id="pt-on" onchange="portalSave()"> מופעל</label></div>
+<div class="f"><label>כותרת</label><input id="pt-title" onchange="portalSave()"></div>
+<div class="f"><label>כיתוב / תנאי שימוש</label><textarea id="pt-text" onchange="portalSave()"></textarea></div>
+<div class="f"><label>פרסומת: תמונה / סרטון / שמע</label><input type="file" accept="video/*,audio/*,image/*" onchange="portalUp(this)"> <button class="b s g" onclick="PTM='';portalSave().then(portalLoad)">הסר מדיה</button><div id="pt-prev"></div><span class="mut" id="pt-st"></span></div>
+<div class="f"><label>קישור בלחיצה על הפרסומת (לא חובה)</label><input id="pt-link" style="direction:ltr" placeholder="https://..." onchange="portalSave()"></div>
+<div class="f"><label>טקסט כפתור האישור</label><input id="pt-btn" onchange="portalSave()"></div>
+<div class="f"><label>קוד גישה (לא חובה — אם ממלאים, רק מי שיודע את הקוד מתחבר)</label><input id="pt-code" style="direction:ltr" onchange="portalSave()"></div>
+<div class="tools"><label style="font-size:14px">חל על: <select id="pt-mode" onchange="portalSave()"><option value="new">מכשירים חדשים בלבד (מומלץ)</option><option value="all">כל המכשירים</option></select></label>
+<label style="font-size:14px">אישור מחדש כל: <select id="pt-hours" onchange="portalSave()"><option value="0">פעם אחת בלבד</option><option value="1">שעה</option><option value="12">12 שעות</option><option value="24">יום</option><option value="168">שבוע</option></select></label>
+<a class="b g" style="text-decoration:none" target="_blank" id="pt-view">👁 תצוגה מקדימה</a> <button class="b s w" onclick="if(confirm('לדרוש אישור מחדש מכולם?'))api('/api/portal',{reset:1}).then(portalLoad)">אפס אישורים</button></div>
+<div class="f"><label>פטורים — לא יראו את הדף (טלוויזיות, מדפסות, מצלמות ומכשירים בלי דפדפן חייבים להיות כאן אם בוחרים "כל המכשירים")</label><div id="pt-ex" style="max-height:130px;overflow:auto;border:1px solid var(--line);border-radius:12px;padding:6px 10px"></div></div>
+<div class="f"><label>מכשירים שאישרו</label><div id="pt-acc" class="mut"></div></div></div></div>
+<div id="settings" hidden>
+<div class="card" style="padding:16px;margin-bottom:14px"><b style="color:var(--p)">🔑 שם משתמש וסיסמה ללוח</b>
+<div id="st-warn" class="hint" hidden style="margin-top:8px">⚠️ הלוח עדיין עם ברירת המחדל <b>kuti / kuti</b>. כל מי שברשת יכול להיכנס — מומלץ להחליף עכשיו.</div>
+<div class="f"><label>שם משתמש</label><input id="st-user" style="direction:ltr"></div>
+<div class="f"><label>סיסמה נוכחית</label><input id="st-cur" type="password" style="direction:ltr"></div>
+<div class="f"><label>סיסמה חדשה</label><input id="st-new" type="password" style="direction:ltr"></div>
+<div class="f"><label>סיסמה חדשה שוב</label><input id="st-new2" type="password" style="direction:ltr"></div>
+<div class="tools"><button class="b" onclick="setPass()">שמור</button><span id="st-msg" class="mut"></span></div></div>
+<div class="card" style="padding:16px;margin-bottom:14px"><b style="color:var(--p)">🌐 כתובת ה-IP הפנימית של השרת</b>
+<div class="mut" style="margin:6px 0">זו הכתובת שהמערכת מפנה אליה מכשירים לדפי החסימה/הנחיתה, והכתובת שמגדירים כ-DNS בנתב. היא חייבת להיות כתובת שבאמת מוגדרת על השרת, קבועה (סטטית או שמורה ב-DHCP של הנתב).</div>
+<div class="tools"><select id="st-ipsel" onchange="$('#st-ip').value=this.value"></select><input id="st-ip" style="direction:ltr" placeholder="192.168.1.10"><button class="b" onclick="setIp()">שמור כתובת</button><button class="b g" onclick="$('#st-ip').value='';setIp()">זיהוי אוטומטי</button><span id="st-ipmsg" class="mut"></span></div>
+<div class="mut" id="st-info" style="margin-top:8px"></div></div></div>
+<div id="rules" hidden>
+<div class="card" style="padding:16px;margin-bottom:14px;border:2px solid #b9c6ff"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px"><b style="color:var(--p)">🔒 גישה לרשת הפנימית (רשימה לבנה)</b><label style="font-size:14px"><input type="checkbox" id="lan-on" onchange="lanSave()"> מופעל</label></div>
+<div class="mut" style="margin:6px 0">רק המכשירים שתסמנו יוכלו להגיע לשירותים הפנימיים בבית (שרת/NAS/מצלמות/פרוקסמוקס) <b>לפי שם</b>. מכשיר שאינו ברשימה שמנסה לפתוח כתובת פנימית יקבל "לא נמצא". מתאים לבידוד מכשירי ילדים/אורחים שמחוברים ל-Wi-Fi.</div>
+<div class="f"><label>✅ מורשים לרשת הפנימית</label><div id="lan-ex" style="max-height:140px;overflow:auto;border:1px solid var(--line);border-radius:12px;padding:6px 10px"></div></div>
+<label style="font-size:14px;display:block"><input type="checkbox" id="lan-al" onchange="lanSave()"> 🔔 התראה כשמכשיר שאינו ברשימה מנסה לגשת לרשת הפנימית</label>
+<div class="warn" style="border-right:4px solid #e5384f;background:#fdecef;padding:8px 12px;border-radius:8px;margin-top:10px;font-size:13.5px"><b>חשוב — חסימה מלאה דורשת גם את הנתב:</b> שרת ה-DNS חוסם גישה <b>לפי שם</b>, אך מכשיר שמכיר כתובת IP פנימית יכול עדיין לנסות להגיע אליה ישירות. לבידוד מלא הפעילו <b>בידוד לקוחות (Client/AP Isolation)</b> ב-Wi-Fi, או צרו רשת אורחים נפרדת / VLAN. ב-Check Point: כלל Firewall שמתיר רק את ה-MAC/כתובות שברשימה אל רשת ה-LAN, ו-Drop לשאר. <button class="b s g" onclick="lanRules()">📋 הצג הנחיות לנתב</button></div>
+<pre id="lan-rules" style="display:none;direction:ltr;text-align:left;background:#f3f0ff;border:1px solid #cfc4f7;border-radius:8px;padding:8px 10px;font-size:12px;white-space:pre-wrap;margin-top:8px"></pre></div>
+<div class="card" style="padding:16px;margin-bottom:14px;border:2px solid #bfe3c8"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px"><b style="color:var(--p)">🔍 חיפוש בטוח (SafeSearch)</b><label style="font-size:14px"><input type="checkbox" id="ss-on" onchange="ssSave()"> מופעל</label></div>
+<div class="mut" style="margin:6px 0">מכריח מצב בטוח בגוגל, YouTube, Bing ו-DuckDuckGo — מסנן תוצאות למבוגרים גם בלי לחסום את האתר. פועל ברמת ה-DNS, ללא צורך בתעודה.</div>
+<div class="tools"><label style="font-size:14px">מצב YouTube: <select id="ss-yt" onchange="ssSave()"><option value="moderate">מתון</option><option value="strict">מחמיר</option></select></label></div>
+<div class="f"><label>פטורים (ילד/מכשיר שלא יחול עליו)</label><div id="ss-ex" style="max-height:100px;overflow:auto;border:1px solid var(--line);border-radius:12px;padding:6px 10px"></div></div></div>
+<div class="hint">חסימה: המכשיר יראה את דף החסימה שלכם (כותרת, הודעה, ווידאו או שמע לבחירתכם). בכתובות HTTPS הדפדפן עשוי להציג "לא ניתן להתחבר" במקום דף ההודעה – זו מגבלת הצפנה, והאתר עדיין חסום. מכשירים חייבים להגיע לשרת בפורט 80.</div>
+<div class="card" style="padding:16px;margin-bottom:14px;border:2px solid #ffd0e0"><b style="color:var(--p)">🔒 הודעת חסימה גם באתרי HTTPS</b>
+<div class="mut" style="margin:6px 0">התקינו את תעודת "קותיס" פעם אחת על כל מכשיר של הילדים, ואז דף החסימה יופיע גם ב-HTTPS בלי אזהרה. פתחו במכשיר את הכתובת, או הורידו מכאן:</div>
+<div class="tools"><a class="b" style="text-decoration:none" id="ca1" href="#">⬇ תעודה (Android / Windows / Mac)</a><a class="b w" style="text-decoration:none" id="ca2" href="#">⬇ פרופיל iPhone / iPad</a><span class="mono" id="ca3"></span></div>
+<div class="mut">Android: הגדרות ← אבטחה ← הצפנה ואישורים ← התקנת אישור CA. · iPhone: הורדת הפרופיל ← הגדרות ← כללי ← VPN וניהול מכשיר ← התקנה, ואז כללי ← אודות ← הגדרות אמון בתעודות ← הפעלה. · Windows: לחיצה כפולה ← התקן ← "רשויות אישורים בסיס מהימנות". · Mac: הוספה ל-Keychain והגדרה "Always Trust". · אפליקציות כמו אינסטגרם וטיקטוק מתעלמות מתעודות מותקנות – בהן החסימה עובדת, אך ההודעה לא תוצג.</div></div>
+<div class="tools"><button class="b r" onclick="ruleDlg()">+ חסימה / הפניה חדשה</button></div>
+<div class="card"><table><thead><tr><th>סוג</th><th>אתר</th><th>יעד</th><th>חל על</th><th>שעות</th><th>פטורים</th><th>הודעה</th><th>פעיל</th><th></th></tr></thead><tbody id="rl"></tbody></table></div></div>
+</main>
+<aside id="panel"></aside><div id="toasts"></div>
+<div id="modal"><div class="mb" id="mb"></div></div>
+<script>
+const $=s=>document.querySelector(s),api=(p,b)=>fetch(p,b?{method:'POST',body:JSON.stringify(b)}:{}).then(r=>r.json());
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=t=>t?new Date(t*1000).toLocaleString('he-IL',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit'}):'—';
+const ago=t=>{if(!t)return'—';const s=Date.now()/1e3-t;return s<90?'עכשיו':s<3600?Math.round(s/60)+' דק׳':s<86400?Math.round(s/3600)+' שע׳':fmt(t)};
+let D=[],W=[],R=[],cur=null,lastAl=null,unread=0;
+const T=['dev','live','alerts','watch','rules','limits','report','portal','settings'];
+function tab(t){for(const x of T){$('#'+x).hidden=x!=t;$('#n-'+x).classList.toggle('on',x==t)}if(t=='live')live();if(t=='alerts'){alerts();unread=0;bd()}if(t=='watch')watch();if(t=='rules')rules();if(t=='limits'){quickLoad();limitsLoad()}if(t=='report')reportLoad();if(t=='portal')portalLoad();if(t=='settings')setLoad()}
+const bd=()=>{$('#bd').hidden=!unread;$('#bd').textContent=unread};
+const watched=d=>W.some(w=>w.kind=='domain'?(d==w.pattern||d.endsWith('.'+w.pattern)):d.replace(/-/g,'').includes(w.pattern));
+const nm=d=>d.name||d.host||d.mac;
+const DN=['א׳','ב׳','ג׳','ד׳','ה׳','ו׳','ש׳'];
+const sched=r=>{const dd=(r.days||'').split(',').filter(x=>x!=='');const t=r.start&&r.end?r.start+'–'+r.end:'';return(!dd.length&&!t)?'תמיד':(dd.length&&dd.length<7?'ימים '+dd.map(i=>DN[i]).join(' '):'כל יום')+(t?' · '+t:'')};
+const applies=(r,d)=>!r.mac||r.mac==d.mac||(r.mac.startsWith('owner:')&&r.mac.slice(6)==d.owner);
+const exempt=(r,d)=>(r.exempt||'').split(',').includes(d.mac)||(!!d.owner&&(r.exempt||'').split(',').includes('owner:'+d.owner));
+const owners=()=>[...new Set(D.map(d=>d.owner).filter(Boolean))];
+async function stats(){const s=await api('/api/stats');$('#s-on').textContent=s.online+' / '+s.devices;$('#s-al').textContent=s.alerts;$('#s-bl').textContent=s.blocked;$('#s-wa').textContent=s.watch}
+async function peerLoad(){const p=await api('/api/peer');const b=$('#peerbox');if(!p.configured){b.innerHTML='';return}
+const st=p.ok?`<span class="pill pp">מחובר · עודכן לפני ${Math.round(p.age)} שנ׳</span>`:`<span class="pill pb">אין חיבור</span> <span class="mut">${esc(p.err)}</span>`;
+b.innerHTML=`<h3 style="margin-top:22px">🌐 ${esc(p.site||'המקום השני')} ${st}</h3>${p.follow?'<div class="hint">המקום הזה עוקב אחרי המקום השני: חוקים, מכסות ורשימת מעקב מועתקים משם ושינויים שתעשו כאן יידרסו. ערכו אותם בלוח של המקום השני.</div>':''}
+<div class="card"><table><thead><tr><th>מצב</th><th>שם</th><th>שייך ל</th><th>סוג</th><th>נראה לאחרונה</th></tr></thead><tbody>${(p.devices||[]).map(d=>`<tr><td><span class="dot ${d.online?'on':''}"></span>${d.online?'מחובר':'לא מחובר'}</td><td><b>${esc(d.name)}</b></td><td>${esc(d.owner)||'—'}</td><td>${esc(d.type)||'—'}</td><td>${ago(d.last_seen)}</td></tr>`).join('')||'<tr><td colspan=5 class=mut>אין מכשירים.</td></tr>'}</tbody></table></div>`}
+async function load(){peerLoad();D=await api('/api/devices');W=await api('/api/watch');stats();$('#devs').innerHTML=D.map(d=>`<tr class="row ${d.last_site&&watched(d.last_site)?'hot':''}" onclick="open_('${d.mac}')"><td><span class="dot ${d.online?'on':''}"></span>${d.online?'מחובר':'לא מחובר'}</td><td><b>${esc(nm(d))}</b></td><td>${esc(d.owner)||'<span class=mut>—</span>'}</td><td>${esc(d.type)||'<span class=mut>—</span>'}</td><td>${esc(d.model||d.vendor)||'<span class=mut>—</span>'}</td><td><span class="mono">${esc(d.ip)}<br>${esc(d.mac)}</span></td><td>${d.sessions}</td><td>${ago(d.last_seen)}</td><td class="mono">${esc(d.last_site)}</td></tr>`).join('')||'<tr><td colspan=9 class=mut style="padding:30px">עדיין לא זוהו מכשירים. הפנו את ה-DNS של הנתב לשרת (ראו README).</td></tr>'}
+const acts=(d,mac)=>`<button class="b s w" data-d="${esc(d)}" onclick="event.stopPropagation();mark(this.dataset.d)">👁 סמן</button> <button class="b s r" data-d="${esc(d)}" data-m="${mac||''}" onclick="event.stopPropagation();ruleDlg({domain:this.dataset.d,mac:this.dataset.m})">🚫 חסום</button> <button class="b s" data-d="${esc(d)}" data-m="${mac||''}" onclick="event.stopPropagation();ruleDlg({domain:this.dataset.d,mac:this.dataset.m,kind:'redirect'})">↪ הפנה</button>`;
+async function open_(mac){cur=D.find(d=>d.mac==mac);const h=await api('/api/history?mac='+encodeURIComponent(mac));R=await api('/api/rules');const rl=R.filter(r=>applies(r,cur));
+$('#panel').innerHTML=`<div style="display:flex;justify-content:space-between"><h2 style="margin:0;color:var(--p)">${esc(nm(cur))}</h2><button class="b g" onclick="$('#panel').classList.remove('open')">סגור ✕</button></div>
+<div class="grid"><div><label>שם</label><input id="f-name" value="${esc(cur.name)}"></div><div><label>שייך ל (בן/בת משפחה)</label><input id="f-owner" value="${esc(cur.owner)}"></div>
+<div><label>סוג מכשיר</label><input id="f-type" value="${esc(cur.type)}"></div><div><label>דגם</label><input id="f-model" value="${esc(cur.model)}"></div><div style="grid-column:1/3"><label>הערה</label><input id="f-note" value="${esc(cur.note)}"></div></div>
+<label style="display:block;font-size:14px;margin:8px 0;padding:8px 10px;background:#fff7e6;border-radius:12px"><input type="checkbox" id="f-onb" ${cur.onboard?'checked':''}> הצג למכשיר הזה חלון "התחברות לרשת" עם הנחיית התקנת התעודה<br><span class="mut">המכשיר יקבל התראה לפתוח דף הדרכה; כבו לאחר ההתקנה (המכשיר עלול להציג "אין אינטרנט" כל עוד זה פעיל).</span></label>
+<div class="tools"><button class="b" onclick="save()">שמור</button><button class="b r" onclick="del()">מחק מכשיר</button><button class="b w" onclick="ruleDlg({mac:'${cur.mac}'})">🚫 חסימה חדשה למכשיר</button></div>
+${rl.length?'<h3>חסימות והפניות שחלות על המכשיר</h3>'+rl.map(r=>{const ex=exempt(r,cur);return`<div style="margin:6px 0;${ex?'opacity:.6':''}"><span class="pill ${r.kind=='block'?'pb':'pp'}">${r.kind=='block'?'חסום':'הפניה'}</span> <span class=mono>${r.domain=='*'?'כל האינטרנט':esc(r.domain)}</span> <span class="mut">${sched(r)}${r.mac?'':' · כללי'}</span> ${ex?'<span class="pill pw">פטור</span> <button class="b s g" onclick="exm('+r.id+',false)">בטל פטור</button>':'<button class="b s w" onclick="exm('+r.id+',true)">הסר חסימה ממכשיר זה</button>'} <button class="b s g" onclick="ruleDlg(R.find(x=>x.id==${r.id}))">ערוך</button></div>`}).join(''):''}
+<h3>האתרים הנפוצים ביותר</h3><div class="card"><table>${h.top.filter(t=>!/arpa|\.local/.test(t.domain)).map(t=>`<tr class="${watched(t.domain)?'hot':''}"><td class="mono">${esc(t.domain)}</td><td>${t.c}</td><td>${acts(t.domain,cur.mac)}</td></tr>`).join('')}</table></div>
+<h3>היסטוריית התחברויות</h3><div class="card"><table>${h.sessions.map(s=>`<tr><td>${fmt(s.start)}</td><td>עד ${fmt(s.end)}</td><td class="mono">${esc(s.ip)}</td></tr>`).join('')||'<tr><td class=mut>—</td></tr>'}</table></div>
+<h3>היסטוריית אתרים</h3><div class="card"><table>${h.queries.map(r=>`<tr class="${watched(r.domain)?'hot':''}"><td class="mut">${fmt(r.ts)}</td><td class="mono">${esc(r.domain)}</td><td>${r.action=='limit'?'<span class="pill pw">מכסה</span>':r.action=='block'?'<span class="pill pb">נחסם</span>':r.action.startsWith('redirect')?'<span class="pill pp">הופנה</span>':''}</td><td>${acts(r.domain,cur.mac)}</td></tr>`).join('')}</table></div>`;
+$('#panel').classList.add('open')}
+async function save(){await api('/api/device',{mac:cur.mac,name:$('#f-name').value,owner:$('#f-owner').value,type:$('#f-type').value,model:$('#f-model').value,note:$('#f-note').value,onboard:$('#f-onb').checked?1:0});await load();open_(cur.mac)}
+async function del(){if(confirm('למחוק?')){await api('/api/device/delete',{mac:cur.mac});$('#panel').classList.remove('open');load()}}
+async function exm(id,on){await api('/api/rule/exempt',{id,key:cur.mac,on});open_(cur.mac)}
+async function rdel(id){await api('/api/rule/delete',{id});open_(cur.mac)}
+async function addDev(){const m=prompt('כתובת MAC (aa:bb:cc:dd:ee:ff):');if(!m)return;const n=prompt('שם:')||'';await api('/api/device',{mac:m.trim(),name:n});load()}
+async function mark(d){await api('/api/watch',{pattern:d,kind:'domain'});toast('נוסף למעקב',d);W=await api('/api/watch');if(cur&&$('#panel').classList.contains('open'))open_(cur.mac);stats()}
+function actPill(a){return a=='limit'?'<span class="pill pw">מכסה</span>':a=='block'?'<span class="pill pb">נחסם</span>':a=='lan'?'<span class="pill pb">רשת פנימית ✋</span>':a=='bypass'?'<span class="pill pb">עקיפה</span>':a=='safesearch'?'<span class="pill pg">חיפוש בטוח</span>':a&&a.startsWith('redirect')?'<span class="pill pp">הופנה</span>':''}
+let LVT=null;
+async function live(){W=await api('/api/watch');
+ if(!D||!D.length)D=await api('/api/devices');
+ const sel=$('#lv-f'),cur=sel.value;
+ sel.innerHTML='<option value="">כל המכשירים</option>'+owners().map(o=>`<option value="owner:${esc(o)}">👤 ${esc(o)}</option>`).join('')+D.map(d=>`<option value="${d.mac}">${esc(nm(d))}</option>`).join('');
+ sel.value=cur;
+ const r=await api('/api/live'+(cur?'?mac='+encodeURIComponent(cur):''));
+ $('#lv-cnt').textContent=r.length?`${r.length} בקשות אחרונות`:'';
+ $('#lv').innerHTML=r.map(x=>`<tr class="${watched(x.domain)?'hot':''}"><td class=mut>${fmt(x.ts)}</td><td>${esc(x.who)}</td><td class="mono">${esc(x.domain)}</td><td>${actPill(x.action)}</td><td>${acts(x.domain,x.mac||'')}</td></tr>`).join('')||'<tr><td colspan=5 class=mut style="padding:24px">אין עדיין בקשות.</td></tr>';
+ clearTimeout(LVT);
+ if(!$('#live').hidden&&$('#lv-auto').checked)LVT=setTimeout(live,2000);}
+async function alerts(){const r=await api('/api/alerts');$('#al').innerHTML=r.map(a=>`<tr class="hot"><td class=mut>${fmt(a.ts)}</td><td><b>${esc(a.who)}</b></td><td>${esc(a.owner)||'—'}</td><td class="mono">${esc(a.domain)}</td><td><span class="pill ${a.kind=='keyword'?'pk':'pw'}">${esc(a.pattern)}</span></td></tr>`).join('')||'<tr><td colspan=5 class=mut style="padding:24px">אין התראות.</td></tr>'}
+async function watch(){bpLoad();const st=await api('/api/settings');$('#n-srv').value=st.ntfy_server;$('#n-top').value=st.ntfy_topic;$('#n-chat').value=st.tg_chat;$('#n-det').checked=st.detail;$('#n-tset').textContent=st.tg_token_set?'(נשמר ✓)':'';W=await api('/api/watch');$('#wl').innerHTML=W.map(w=>`<tr><td class=mono>${esc(w.pattern)}</td><td><span class="pill ${w.kind=='keyword'?'pk':'pw'}">${w.kind=='keyword'?'מילת מפתח':'אתר'}</span></td><td>${esc(w.label)}</td><td><button class="b s r" onclick="wdel(${w.id})">הסר</button></td></tr>`).join('')||'<tr><td colspan=4 class=mut style="padding:24px">הרשימה ריקה.</td></tr>'}
+async function bpLoad(){const s=await api('/api/settings');D=await api('/api/devices');$('#bp-mode').value=s.detect_bypass;$('#nd-on').checked=s.alert_newdevice;$('#sl-on').checked=s.detect_silent;$('#sl-min').value=s.silent_min;
+$('#bp-ex').innerHTML=owners().map(o=>`<label style="display:block;font-size:14px;color:var(--ink)"><input type="checkbox" class="bp-x" value="owner:${esc(o)}" ${s.bypass_exempt.includes('owner:'+o)?'checked':''} onchange="bpSave()"> 👤 ${esc(o)}</label>`).join('')+D.map(d=>`<label style="display:block;font-size:14px;color:var(--ink)"><input type="checkbox" class="bp-x" value="${d.mac}" ${s.bypass_exempt.includes(d.mac)?'checked':''} onchange="bpSave()"> ${esc(nm(d))}</label>`).join('')||'<span class="mut">אין מכשירים</span>';}
+async function bpSave(){await api('/api/settings',{detect_bypass:$('#bp-mode').value,bypass_exempt:[...document.querySelectorAll('.bp-x:checked')].map(x=>x.value)});}
+async function saveNotify(){await api('/api/settings',{ntfy_server:$('#n-srv').value,ntfy_topic:$('#n-top').value,tg_chat:$('#n-chat').value,tg_token:$('#n-tk').value,detail:$('#n-det').checked});$('#n-tk').value='';$('#n-res').textContent='נשמר ✓';watch()}
+async function testNotify(){await saveNotify();$('#n-res').textContent='שולח…';const r=await api('/api/notify/test',{});$('#n-res').textContent=r.result}
+async function addWatch(){await api('/api/watch',{pattern:$('#w-p').value,kind:$('#w-k').value,label:$('#w-l').value});$('#w-p').value='';$('#w-l').value='';watch();stats()}
+async function wdel(id){await api('/api/watch/delete',{id});watch();stats()}
+async function ssLoad(){const s=await api('/api/safesearch');D=await api('/api/devices');$('#ss-on').checked=s.on;$('#ss-yt').value=s.yt;
+$('#ss-ex').innerHTML=owners().map(o=>`<label style="display:block;font-size:14px;color:var(--ink)"><input type="checkbox" class="ss-x" value="owner:${esc(o)}" ${s.exempt.includes('owner:'+o)?'checked':''} onchange="ssSave()"> 👤 ${esc(o)} (כל המכשירים)</label>`).join('')+D.map(d=>`<label style="display:block;font-size:14px;color:var(--ink)"><input type="checkbox" class="ss-x" value="${d.mac}" ${s.exempt.includes(d.mac)?'checked':''} onchange="ssSave()"> ${esc(nm(d))}</label>`).join('')||'<span class="mut">אין מכשירים עדיין</span>';}
+async function ssSave(){await api('/api/safesearch',{on:$('#ss-on').checked,yt:$('#ss-yt').value,exempt:[...document.querySelectorAll('.ss-x:checked')].map(x=>x.value)});}
+async function lanLoad(){const s=await api('/api/lan');D=await api('/api/devices');window.LANIP=s.server_ip;$('#lan-on').checked=s.on;$('#lan-al').checked=s.alert;
+$('#lan-ex').innerHTML=owners().map(o=>`<label style="display:block;font-size:14px;color:var(--ink)"><input type="checkbox" class="lan-x" value="owner:${esc(o)}" ${s.allow.includes('owner:'+o)?'checked':''} onchange="lanSave()"> 👤 ${esc(o)} (כל המכשירים)</label>`).join('')+D.map(d=>`<label style="display:block;font-size:14px;color:var(--ink)"><input type="checkbox" class="lan-x" value="${d.mac}" ${s.allow.includes(d.mac)?'checked':''} onchange="lanSave()"> ${esc(nm(d))} <span class="mut mono">${esc(d.mac)}</span></label>`).join('')||'<span class="mut">אין מכשירים עדיין</span>';}
+async function lanSave(){await api('/api/lan',{on:$('#lan-on').checked,alert:$('#lan-al').checked,allow:[...document.querySelectorAll('.lan-x:checked')].map(x=>x.value)});}
+function lanRules(){const macs=[...document.querySelectorAll('.lan-x:checked')].map(x=>x.value).filter(v=>!v.startsWith('owner:'));const list=macs.length?macs.join('\n          '):'<MAC של כל מכשיר מורשה>';
+const el=$('#lan-rules');el.style.display=el.style.display=='none'?'block':'none';
+el.textContent=
+`# בידוד רשת פנימית — הגדרה בנתב (בנוסף לרשימה הלבנה בלוח)\n\n`+
+`Wi-Fi הכי פשוט:\n`+
+`  הפעילו "Client Isolation" / "AP Isolation" ברשת ה-Wi-Fi\n`+
+`  (או חברו ילדים/אורחים לרשת האורחים הנפרדת).\n\n`+
+`Check Point (Access Policy → Firewall):\n`+
+`  1) Object לכל מכשיר מורשה (לפי MAC/IP):\n          ${list}\n`+
+`  2) כלל ACCEPT: Source=המורשים  Destination=LAN_Internal  → Accept\n`+
+`  3) כלל DROP:   Source=Any       Destination=LAN_Internal  → Drop\n`+
+`  (שרת קותיס ${window.LANIP||''} חייב להיות ברשימת המורשים.)\n\n`+
+`TP-Link / נתב ביתי:\n`+
+`  Guest Network ON + "Allow guests to access my local network" = OFF.`;}
+async function rules(){ssLoad();lanLoad();const st=await api('/api/stats');const u='http://'+st.server_ip;$('#ca1').href=u+'/ca.crt';$('#ca2').href=u+'/ca.mobileconfig';$('#ca3').textContent=u+'/ca.crt';R=await api('/api/rules');D=await api('/api/devices');const n=m=>m?(m.startsWith('owner:')?'👤 '+esc(m.slice(6)):esc(nm(D.find(d=>d.mac==m)||{mac:m}))):'כל הבית';const exn=r=>(r.exempt||'').split(',').filter(Boolean).map(x=>x.startsWith('owner:')?x.slice(6):nm(D.find(d=>d.mac==x)||{mac:x})).join(', ')||'—';
+$('#rl').innerHTML=R.map(r=>`<tr><td><span class="pill ${r.kind=='block'?'pb':'pp'}">${r.kind=='block'?'חסימה':'הפניה'}</span></td><td class=mono>${r.domain=='*'?'כל האינטרנט':esc(r.domain)}</td><td class=mono>${esc(r.target)||'—'}</td><td>${n(r.mac)}</td><td>${sched(r)}${r.enabled?(r.active?' <span class="pill pb">פעיל כעת</span>':' <span class="pill pp">מחוץ לשעות</span>'):''}</td><td>${esc(exn(r))}</td><td>${esc(r.title)}${r.media?' 🎞':''}</td><td><input type=checkbox ${r.enabled?'checked':''} onchange="tg(${r.id})"></td><td><button class="b s g" onclick="ruleDlg(R.find(x=>x.id==${r.id}))">ערוך</button> <button class="b s r" onclick="rd(${r.id})">מחק</button></td></tr>`).join('')||'<tr><td colspan=9 class=mut style="padding:24px">אין חסימות או הפניות.</td></tr>'}
+async function tg(id){await api('/api/rule/toggle',{id})}async function rd(id){await api('/api/rule/delete',{id});rules()}
+let L=[];
+let QK=[];
+async function reqLoad(){const rs=await api('/api/requests');const box=$('#reqbox');if(!rs.length){box.innerHTML='';return}
+box.innerHTML='<div class="card" style="padding:16px;margin-bottom:14px;border:2px solid #ffd99a"><b style="color:var(--p)">🙋 בקשות זמן ממתינות</b>'+rs.map(r=>`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin:8px 0;flex-wrap:wrap"><span><b>${esc(r.owner||r.name||r.mac)}</b> מבקש/ת <b>${r.minutes} דק׳</b> <span class="mut">(${fmt(r.ts)})</span></span><span class="tools" style="margin:0"><button class="b s" onclick="reqAct(${r.id},true,${r.minutes})">✓ אשר ${r.minutes} דק׳</button><button class="b s r" onclick="reqAct(${r.id},false)">דחה</button></span></div>`).join('')+'</div>';}
+async function reqAct(id,approve,minutes){const r=await api('/api/request/act',{id,approve,minutes});if(approve&&r&&!r.had_limit)alert('אושר, אך לילד אין מכסת זמן מוגדרת — הגדירו מכסה כדי שהזמן הנוסף ישפיע.');reqLoad();limitsLoad()}
+async function ndSave(){await api('/api/settings',{alert_newdevice:$('#nd-on').checked})}
+async function slSave(){await api('/api/settings',{detect_silent:$('#sl-on').checked,silent_min:+$('#sl-min').value||20})}
+async function quickLoad(){QK=(await api('/api/quick')).active;D=await api('/api/devices');const sc=$('#qk-sc');const cur=sc.value;
+sc.innerHTML='<option value="">כל הבית</option>'+owners().map(o=>`<option value="owner:${esc(o)}">👤 ${esc(o)}</option>`).join('')+D.map(d=>`<option value="${d.mac}">${esc(nm(d))}</option>`).join('');if(cur)sc.value=cur;renderQk();}
+function scName(s){return !s?'כל הבית':s.startsWith('owner:')?'👤 '+esc(s.slice(6)):esc(nm(D.find(d=>d.mac==s)||{mac:s}))}
+function renderQk(){const st=$('#qk-st');if(!QK.length){st.textContent='אין השהיות פעילות כרגע.';return}
+st.innerHTML=QK.map(a=>`<div style="margin:3px 0">${a.tag=='goodnight'?'🌙 לילה טוב':'⏸ מושהה'} — <b>${scName(a.scope)}</b>${a.tag=='pause'&&a.until?` (נותרו ${a.left} דק׳)`:a.tag=='pause'?' (עד ביטול)':''} <button class="b s g" onclick="quickCancel('${a.scope}','${a.tag}')">בטל</button></div>`).join('')}
+async function quick(action,minutes,on){await api('/api/quick',{action,scope:$('#qk-sc').value,minutes:minutes||0,on:!!on});quickLoad()}
+async function quickCancel(scope,tag){await api('/api/quick',{action:tag=='goodnight'?'goodnight':'resume',scope,on:false});quickLoad()}
+async function reportLoad(){const d=$('#rp-days').value;const s=await api('/api/settings');
+$('#rp-wk').checked=s.report_weekly;$('#rp-wkw').style.display=s.report_weekly?'inline-flex':'none';
+const DN=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'];
+$('#rp-wd').innerHTML=DN.map((n,i)=>`<option value="${i}" ${i==s.report_day?'selected':''}>${n}</option>`).join('');
+$('#rp-wh').innerHTML=Array.from({length:24},(_,i)=>`<option value="${i}" ${i==s.report_hour?'selected':''}>${String(i).padStart(2,'0')}:00</option>`).join('');$('#rp-ret').value=s.retain_days;
+const r=await api('/api/report?days='+d);
+$('#rp').innerHTML=r.rows.map(x=>{const h=Math.floor(x.minutes/60),m=x.minutes%60;
+return `<div class="card" style="padding:16px"><div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:17px">${x.is_child?'👤 ':'📱 '}${esc(x.name)}</b><span class="mut">${x.days} ימים</span></div>
+<div style="margin:8px 0;font-size:24px;font-weight:700">${h} ש׳ ${m} דק׳ <span class="mut" style="font-size:14px">· ממוצע ${x.avg} דק׳/יום</span></div>
+<div class="tools" style="margin:4px 0"><span class="pill pb">נחסמו ${x.blocked}</span><span class="pill pw">התראות ${x.alerts}</span></div>
+<div class="mut" style="margin-top:6px">אתרים מובילים:</div><ol style="margin:4px 0;padding-inline-start:20px">${x.top.map(t=>`<li class="mono">${esc(t.domain)} <span class="mut">(${t.c})</span></li>`).join('')||'<span class=mut>—</span>'}</ol></div>`}).join('')||'<div class="mut" style="padding:20px">אין פעילות בתקופה.</div>';}
+async function reportSend(){$('#rp-res').textContent='שולח…';const r=await api('/api/report/send',{days:+$('#rp-days').value});$('#rp-res').textContent=r.result||'נשלח'}
+async function reportCfg(){await api('/api/settings',{report_weekly:$('#rp-wk').checked,report_day:+$('#rp-wd').value,report_hour:+$('#rp-wh').value,retain_days:+$('#rp-ret').value});reportLoad()}
+async function limitsLoad(){reqLoad();L=await api('/api/limits');D=await api('/api/devices');const n=m=>m.startsWith('owner:')?'👤 '+esc(m.slice(6)):esc(nm(D.find(d=>d.mac==m)||{mac:m}));
+$('#lm').innerHTML=L.map(l=>{const p=Math.min(100,l.limit?Math.round(l.used*100/l.limit):100),c=l.exceeded?'linear-gradient(90deg,#e5384f,#ff4e8a)':p>75?'linear-gradient(90deg,#ff8a00,#ffb020)':'linear-gradient(90deg,#12b76a,#0ea5a5)';
+return`<div class="card" style="padding:16px;${l.enabled?'':'opacity:.55'}"><div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:17px">${n(l.scope)}</b>${l.exceeded?'<span class="pill pb">המכסה נגמרה</span>':'<span class="pill pp">פעיל</span>'}</div>
+<div style="margin:10px 0 4px;font-size:26px;font-weight:700">${l.used} <span class="mut" style="font-size:15px">מתוך ${l.limit} דקות היום${l.extra?' (כולל +'+l.extra+')':''}</span></div>
+<div style="height:12px;border-radius:99px;background:#eee;overflow:hidden"><div style="height:100%;width:${p}%;background:${c}"></div></div>
+<div class="mut" style="margin:6px 0">א׳–ה׳: ${l.minutes} דק׳ · ו׳–ש׳: ${l.minutes_we<0?'כמו בימי חול':l.minutes_we+' דק׳'}${l.allow?' · מותרים תמיד: '+esc(l.allow):''}</div>
+<div class="tools" style="margin:6px 0 0"><button class="b s w" onclick="lx(${l.id},15)">+15 דק׳</button><button class="b s w" onclick="lx(${l.id},30)">+30 דק׳</button><button class="b s g" onclick="limitDlg(L.find(x=>x.id==${l.id}))">ערוך</button><button class="b s g" onclick="ltg(${l.id})">${l.enabled?'השבת':'הפעל'}</button><button class="b s r" onclick="ldel(${l.id})">מחק</button></div></div>`}).join('')||'<div class="mut">אין מכסות. לחצו "מכסה חדשה".</div>'}
+async function lx(id,m){await api('/api/limit/extra',{id,minutes:m});limitsLoad()}async function ltg(id){await api('/api/limit/toggle',{id});limitsLoad()}async function ldel(id){if(confirm('למחוק?')){await api('/api/limit/delete',{id});limitsLoad()}}
+function limitDlg(l={}){media=l.media||'';if(!D.length)api('/api/devices').then(x=>D=x);
+$('#mb').innerHTML=`<h2 style="margin-top:0;color:var(--p)">${l.id?'עריכת':'הוספת'} מכסת זמן יומית</h2>
+<div class="f"><label>ילד / מכשיר</label><select id="l-sc">${owners().map(o=>`<option value="owner:${esc(o)}" ${'owner:'+o==l.scope?'selected':''}>👤 ${esc(o)} (כל המכשירים)</option>`).join('')}${D.map(d=>`<option value="${d.mac}" ${d.mac==l.scope?'selected':''}>${esc(nm(d))}${d.owner?' ('+esc(d.owner)+')':''}</option>`).join('')}</select></div>
+<div class="grid"><div><label>דקות ביום, א׳–ה׳</label><input type="number" id="l-mn" min="0" max="1440" value="${l.minutes??120}"></div><div><label>דקות ביום, ו׳–ש׳ (ריק = כמו בימי חול)</label><input type="number" id="l-we" min="0" max="1440" value="${l.minutes_we>=0?l.minutes_we:''}"></div></div>
+<div class="f"><label>אתרים שנשארים פתוחים גם אחרי שהמכסה נגמרה (מופרדים בפסיק, למשל אתר בית הספר)</label><input id="l-al" style="direction:ltr" value="${esc(l.allow||'')}"></div>
+<div class="f"><label>כותרת ההודעה</label><input id="l-ti" placeholder="הגעת למכסת הזמן היומית" value="${esc(l.title||'')}"></div>
+<div class="f"><label>הודעה</label><textarea id="l-ms" placeholder="נגמר הזמן להיום. נתראה מחר! ❤️">${esc(l.message||'')}</textarea></div>
+<div class="f"><label>ווידאו / שמע / תמונה</label><input type="file" accept="video/*,audio/*,image/*" onchange="up(this)"><div id="m-prev">${prev(media)}</div><span class="mut" id="m-st"></span></div>
+<div class="tools"><button class="b" onclick="saveLimit(${l.id||0})">שמור</button><button class="b g" onclick="$('#modal').classList.remove('open')">ביטול</button></div>`;$('#modal').classList.add('open')}
+async function saveLimit(id){const r=await api('/api/limit',{id:id||undefined,scope:$('#l-sc').value,minutes:$('#l-mn').value,minutes_we:$('#l-we').value===''?-1:$('#l-we').value,allow:$('#l-al').value,title:$('#l-ti').value,message:$('#l-ms').value,media});if(r.error)return alert(r.error);$('#modal').classList.remove('open');limitsLoad()}
+let media='';
+const PRE={'TikTok':'tiktok.com, tiktokv.com, tiktokcdn.com, tiktokcdn-us.com, byteoversea.com, ibytedtos.com, ibyteimg.com, musical.ly, muscdn.com','Instagram':'instagram.com, cdninstagram.com','Discord':'discord.com, discord.gg, discordapp.com, discordapp.net, discord.media','Roblox':'roblox.com, rbxcdn.com','YouTube':'youtube.com, youtu.be, ytimg.com, googlevideo.com, youtubei.googleapis.com','🔞 מבוגרים (דוגמה)':'pornhub.com, xvideos.com, xnxx.com, xhamster.com, redtube.com, youporn.com, onlyfans.com, chaturbate.com','🎰 הימורים (דוגמה)':'bet365.com, pokerstars.com, 888casino.com, williamhill.com, winner.com, bwin.com'};
+function ruleDlg(r={}){media=r.media||'';if(!D.length)api('/api/devices').then(x=>D=x);
+$('#mb').innerHTML=`<h2 style="margin-top:0;color:var(--p)">${r.id?'עריכת':'הוספת'} חסימה / הפניה</h2>
+<div class="f"><label>פעולה</label><select id="m-kind" onchange="$('#m-tw').hidden=this.value=='block';$('#m-bw').hidden=this.value!='block'"><option value="block" ${r.kind!='redirect'?'selected':''}>🚫 חסימה עם הודעה</option><option value="redirect" ${r.kind=='redirect'?'selected':''}>↪ הפניה לאתר אחר</option></select></div>
+<div class="f"><label>אתר (או * = כל האינטרנט). אפשר כמה אתרים מופרדים בפסיק${r.id?'':''}</label><input id="m-dom" style="direction:ltr" value="${esc(r.domain||'')}">
+${r.id?'':`<div class="tools" style="margin:4px 0"><span class="mut">אפליקציה שלמה:</span>${Object.keys(PRE).map(k=>`<button class="b s g" type="button" onclick="$('#m-dom').value=PRE['${k}']">${k}</button>`).join('')}</div>`}</div>
+<div class="f"><label>חל על</label><select id="m-mac"><option value="">כל הבית</option>${owners().map(o=>`<option value="owner:${esc(o)}" ${'owner:'+o==r.mac?'selected':''}>👤 כל המכשירים של ${esc(o)}</option>`).join('')}${D.map(d=>`<option value="${d.mac}" ${d.mac==r.mac?'selected':''}>${esc(nm(d))}${d.owner?' ('+esc(d.owner)+')':''}</option>`).join('')}</select></div>
+<div class="f"><label>שעות פעילות החסימה (ריק = תמיד). טווח שחוצה חצות נתמך, למשל 22:00–06:00</label><div class="tools" style="margin:4px 0"><input type="time" id="m-t1" value="${esc(r.start||'')}"> עד <input type="time" id="m-t2" value="${esc(r.end||'')}"></div>
+<div class="tools" style="margin:4px 0">${DN.map((n,i)=>`<label style="display:inline-flex;gap:3px;align-items:center;font-size:14px;color:var(--ink)"><input type="checkbox" class="m-day" value="${i}" ${(r.days||'').split(',').includes(String(i))?'checked':''}>${n}</label>`).join(' ')}</div><span class="mut">אם לא מסמנים ימים – כל הימים.</span></div>
+<div class="f"><label>פטורים: משתמשים/מכשירים שהחסימה לא תחול עליהם</label><div style="max-height:110px;overflow:auto;border:1px solid var(--line);border-radius:12px;padding:6px 10px">${owners().map(o=>`<label style="display:block;font-size:14px;color:var(--ink)"><input type="checkbox" class="m-ex" value="owner:${esc(o)}" ${(r.exempt||'').split(',').includes('owner:'+o)?'checked':''}> 👤 ${esc(o)} (כל המכשירים)</label>`).join('')}${D.map(d=>`<label style="display:block;font-size:14px;color:var(--ink)"><input type="checkbox" class="m-ex" value="${d.mac}" ${(r.exempt||'').split(',').includes(d.mac)?'checked':''}> ${esc(nm(d))}</label>`).join('')}</div></div>
+<div class="f" id="m-tw" ${r.kind=='redirect'?'':'hidden'}><label>הפנה אל (כתובת מלאה, למשל https://example.com/הודעה)</label><input id="m-tgt" style="direction:ltr" autocomplete="off" placeholder="הדביקו קישור, או הקלידו לחיפוש (למשל wiki)" oninput="sug(this.value)" value="${esc(r.target||'')}"><div id="m-sug" style="border:1px solid var(--line);border-radius:12px;margin-top:4px;max-height:210px;overflow:auto" hidden></div></div>
+<div id="m-bw" ${r.kind=='redirect'?'hidden':''}><div class="f"><label>כותרת הודעת החסימה</label><input id="m-title" placeholder="האתר הזה חסום" value="${esc(r.title||'')}"></div>
+<div class="f"><label>הודעה (שונה לכל חסימה)</label><textarea id="m-msg" placeholder="למשל: דני, בוא נדבר על זה בערב ❤️">${esc(r.message||'')}</textarea></div>
+<div class="f"><label>ווידאו / שמע / תמונה להצגה בדף החסימה</label><input type="file" id="m-file" accept="video/*,audio/*,image/*" onchange="up(this)"><div id="m-prev">${prev(media)}</div><span class="mut" id="m-st"></span></div></div>
+<div class="tools"><button class="b" onclick="saveRule(${r.id||0})">שמור</button><button class="b g" onclick="$('#modal').classList.remove('open')">ביטול</button>${r.id&&r.kind=='block'?`<a class="b g" style="text-decoration:none" target="_blank" href="http://${location.hostname}/">תצוגה מקדימה</a>`:''}</div>`;
+$('#modal').classList.add('open')}
+let SGT=null;function sug(v){clearTimeout(SGT);const box=$('#m-sug');if(/^https?:\/\/\S+\.\S+/.test(v.trim())||v.trim().length<2){box.hidden=true;return}
+SGT=setTimeout(async()=>{const r=await api('/api/suggest?q='+encodeURIComponent(v.trim()));if(!$('#m-sug'))return;box.hidden=!r.length;
+box.innerHTML=r.map(x=>`<div data-d="${esc(x.domain)}" onclick="$('#m-tgt').value='https://'+this.dataset.d;$('#m-sug').hidden=true" style="padding:7px 12px;cursor:pointer;display:flex;justify-content:space-between;border-bottom:1px solid var(--line)" onmouseover="this.style.background='#f6f1ff'" onmouseout="this.style.background=''"><span class="mono">${esc(x.domain)}</span><span class="mut">${esc(x.src)}${x.n?' · '+x.n+' כניסות':''}</span></div>`).join('')},220)}
+let PTM='';
+async function portalLoad(){const s=await api('/api/portal');D=await api('/api/devices');PTM=s.media;$('#pt-on').checked=s.on;$('#pt-title').value=s.title;$('#pt-text').value=s.text;$('#pt-link').value=s.link;$('#pt-btn').value=s.button;$('#pt-code').value=s.code;$('#pt-mode').value=s.mode;$('#pt-hours').value=String(+s.hours);$('#pt-prev').innerHTML=prev(PTM);$('#pt-view').href='http://'+s.server_ip+'/portal/preview';
+$('#pt-ex').innerHTML=owners().map(o=>`<label style="display:block;font-size:14px;color:var(--ink)"><input type="checkbox" class="pt-x" value="owner:${esc(o)}" ${s.exempt.includes('owner:'+o)?'checked':''} onchange="portalSave()"> 👤 ${esc(o)} (כל המכשירים)</label>`).join('')+D.map(d=>`<label style="display:block;font-size:14px;color:var(--ink)"><input type="checkbox" class="pt-x" value="${d.mac}" ${s.exempt.includes(d.mac)?'checked':''} onchange="portalSave()"> ${esc(nm(d))}</label>`).join('')||'<span class="mut">אין מכשירים עדיין</span>';
+$('#pt-acc').innerHTML=s.accepted.map(a=>`<div>${esc(a.name||a.host||a.mac)} · ${fmt(a.portal_ts)} <button class="b s g" data-m="${esc(a.mac)}" onclick="api('/api/portal',{revoke:this.dataset.m}).then(portalLoad)">בטל אישור</button></div>`).join('')||'אף מכשיר עדיין לא אישר.'}
+async function portalSave(){await api('/api/portal',{on:$('#pt-on').checked,title:$('#pt-title').value,text:$('#pt-text').value,link:$('#pt-link').value,button:$('#pt-btn').value,code:$('#pt-code').value,mode:$('#pt-mode').value,hours:$('#pt-hours').value,media:PTM,exempt:[...document.querySelectorAll('.pt-x:checked')].map(x=>x.value)})}
+async function portalUp(inp){const f=inp.files[0];if(!f)return;$('#pt-st').textContent='מעלה…';const r=await fetch('/api/upload?name='+encodeURIComponent(f.name),{method:'POST',body:f}).then(r=>r.json());if(r.error){$('#pt-st').textContent=r.error;return}PTM=r.file;$('#pt-st').textContent='הועלה ✓';$('#pt-prev').innerHTML=prev(PTM);portalSave()}
+async function setLoad(){const s=await api('/api/account');$('#st-user').value=s.user;$('#st-warn').hidden=!s.default;$('#st-ip').value=s.server_ip;$('#st-ipsel').innerHTML=s.ips.map(i=>`<option ${i==s.server_ip?'selected':''}>${esc(i)}</option>`).join('');$('#st-ip').disabled=s.ip_locked;
+$('#st-info').innerHTML=`שם התוכנה: <b>${esc(s.app)}</b> · שם המחשב ברשת: <span class="mono">${esc(s.host)}</span> · אפשר לפתוח את הלוח גם בכתובת <span class="mono">http://kotis:${location.port||80}</span> ממכשיר שמשתמש בשרת כ-DNS.`}
+async function setPass(){const n=$('#st-new').value;if(n!=$('#st-new2').value){$('#st-msg').textContent='הסיסמאות החדשות לא זהות';return}const r=await api('/api/account',{current:$('#st-cur').value,user:$('#st-user').value,password:n});$('#st-msg').textContent=r.error||'נשמר ✓ — הדפדפן יבקש להתחבר מחדש';if(!r.error)setTimeout(()=>location.reload(),1500)}
+async function setIp(){const r=await api('/api/account',{server_ip:$('#st-ip').value});$('#st-ipmsg').textContent=r.error||('נשמר ✓ '+r.server_ip);if(!r.error)setLoad()}
+const prev=m=>!m?'':/\.(mp4|webm|mov|m4v)$/i.test(m)?`<video controls height=140 src="/__media/${m}"></video>`:/\.(mp3|wav|m4a|aac|ogg|oga)$/i.test(m)?`<audio controls src="/__media/${m}"></audio>`:`<img height=120 src="/__media/${m}">`;
+async function up(inp){const f=inp.files[0];if(!f)return;$('#m-st').textContent='מעלה…';const r=await fetch('/api/upload?name='+encodeURIComponent(f.name),{method:'POST',body:f}).then(r=>r.json());if(r.error){$('#m-st').textContent=r.error;return}media=r.file;$('#m-st').textContent='הועלה ✓';$('#m-prev').innerHTML=prev(media)}
+async function saveRule(id){const k=$('#m-kind').value;const r=await api('/api/rule',{id:id||undefined,kind:k,domain:$('#m-dom').value,mac:$('#m-mac').value,target:k=='redirect'?$('#m-tgt').value:'',title:k=='block'?$('#m-title').value:'',message:k=='block'?$('#m-msg').value:'',media:k=='block'?media:'',start:$("#m-t1").value,end:$("#m-t2").value,days:[...document.querySelectorAll('.m-day:checked')].map(x=>x.value),exempt:[...document.querySelectorAll('.m-ex:checked')].map(x=>x.value)});if(r.error)return alert(r.error);$('#modal').classList.remove('open');if(!$('#rules').hidden)rules();if(cur&&$('#panel').classList.contains('open'))open_(cur.mac);stats()}
+function beep(){try{const c=new (window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=880;g.gain.value=.15;o.start();o.stop(c.currentTime+.25)}catch(e){}}
+function toast(t,s,click){const e=document.createElement('div');e.className='toast';e.innerHTML=`<b>${esc(t)}</b>${esc(s)}`;e.onclick=()=>{e.remove();click&&click()};$('#toasts').prepend(e);setTimeout(()=>e.remove(),12000)}
+async function poll(){try{const rq=await api('/api/requests');if(rq.length&&(!window._rqseen||window._rqseen<rq[0].id)){window._rqseen=rq[0].id;beep();toast('🙋 בקשת זמן',rq[0].owner+' מבקש/ת '+rq[0].minutes+' דק׳',()=>tab('limits'))}}catch(e){}
+const a=await api('/api/alerts?since='+(lastAl??0));if(lastAl===null){lastAl=a.length?a[0].id:0;return}
+for(const x of a.reverse()){lastAl=Math.max(lastAl,x.id);unread++;beep();toast('🔔 '+x.who+(x.owner?' ('+x.owner+')':''),'פתח/ה: '+x.domain+'  ·  התאמה: '+x.pattern,()=>tab('alerts'))}bd();if(a.length)stats()}
+api('/api/alerts?since=0').then(a=>{lastAl=a.length?a[0].id:0});
+load();setInterval(poll,4000);setInterval(()=>{if(!$('#dev').hidden&&!$('#panel').classList.contains('open'))load();if(!$('#live').hidden)live();stats()},5000);
+document.addEventListener('keydown',e=>{if(e.key=='Escape'){$('#modal').classList.remove('open');$('#panel').classList.remove('open')}});
+</script></body></html>

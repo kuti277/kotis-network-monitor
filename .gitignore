@@ -1,0 +1,8 @@
+__pycache__/
+*.db
+*.db-*
+ca/
+media/
+*.key
+*.pem
+/etc/

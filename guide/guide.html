@@ -1,0 +1,312 @@
+<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8"><title>קותיס – מדריך התקנה והפעלה</title>
+<style>
+@page{size:A4;margin:16mm 15mm 18mm}
+*{box-sizing:border-box}
+body{font-family:"Noto Sans Hebrew","Arial Hebrew",Arial,sans-serif;font-size:11pt;line-height:1.55;color:#1d1840;margin:0}
+h1{font-size:20pt;color:#4a14a8;border-bottom:3px solid #ff4e8a;padding-bottom:4px;margin:0 0 10px;page-break-after:avoid}
+h2{font-size:14pt;color:#4a14a8;margin:18px 0 6px;page-break-after:avoid}
+h3{font-size:11.5pt;margin:12px 0 4px;color:#d6246e;page-break-after:avoid}
+p{margin:5px 0}ol,ul{margin:5px 0;padding-right:22px}li{margin:3px 0}
+pre{direction:ltr;text-align:left;background:#f3f0ff;border:1px solid #cfc4f7;border-radius:6px;padding:6px 10px;font:9.5pt/1.4 "DejaVu Sans Mono",Consolas,monospace;margin:5px 0 8px;white-space:pre-wrap;word-break:break-all;page-break-inside:avoid}
+code{direction:ltr;unicode-bidi:embed;background:#f3f0ff;border-radius:4px;padding:0 4px;font:9.5pt "DejaVu Sans Mono",monospace}
+table{border-collapse:collapse;width:100%;margin:6px 0 10px;page-break-inside:avoid}th,td{border:1px solid #cfc4f7;padding:5px 8px;text-align:right;vertical-align:top}th{background:#ece6ff}
+.note{border-right:5px solid #ff8a00;background:#fff6e5;padding:6px 10px;border-radius:4px;margin:8px 0;page-break-inside:avoid}
+.warn{border-right:5px solid #e5384f;background:#fdecef;padding:6px 10px;border-radius:4px;margin:8px 0;page-break-inside:avoid}
+.ok{border-right:5px solid #12b76a;background:#e8f8f0;padding:6px 10px;border-radius:4px;margin:8px 0;page-break-inside:avoid}
+.pb{page-break-before:always}.cover{text-align:center;padding-top:60mm}.cover .logo{font-size:70pt}.cover h1{border:0;font-size:30pt}
+.blank{display:inline-block;border-bottom:1px solid #444;min-width:170px;height:1.2em}
+.chk li{list-style:none}.chk li::before{content:"☐ ";font-size:13pt}
+.step{background:#6a11cb;color:#fff;border-radius:50%;display:inline-block;width:22px;height:22px;text-align:center;line-height:22px;font-size:10pt;margin-left:6px}
+</style></head><body>
+
+<div class="cover"><div class="logo">🛡️</div><h1>קותיס<br>מערכות הגנה מתקדמות</h1>
+<p style="font-size:16pt">מדריך התקנה והפעלה – ניטור וניהול גלישה ברשת הבית</p>
+<p style="margin-top:30mm;color:#6f6a94">גרסה: 10.12.2026<br>הקבצים: kidwatch.py · index.html · README.md</p></div>
+
+<h1 class="pb">1. מה המערכת עושה (ומה לא)</h1>
+<p>המערכת היא "שרת DNS" ביתי. כל מכשיר ברשת שואל אותה "איפה נמצא האתר הזה?" לפני שהוא נכנס אליו, ולכן היא יכולה לראות, להתריע ולחסום.</p>
+<table><tr><th>היא יודעת לעשות</th><th>היא לא יודעת לעשות</th></tr>
+<tr><td><ul><li>לראות איזה מכשיר ביקש איזה אתר ומתי</li><li>להציג מכשירים: שם, שיוך, סוג, יצרן, התחברויות</li><li>התראה קופצת + התראה לטלפון על אתר או מילה מסומנים</li><li>חסימה והפניה, לפי שעות וימים, כללי או לפי ילד, עם פטורים</li><li>הודעת חסימה אישית עם טקסט, וידאו ושמע</li><li>מכסת זמן יומית לכל ילד (משותפת בין מכשירים ובין שני מקומות)</li><li>חיפוש בטוח (SafeSearch) בגוגל/יוטיוב/בינג</li><li>דוח שבועי לכל ילד, אוטומטי לטלפון</li><li>פעולות מהירות: "השהיה" ו"לילה טוב" בלחיצה</li><li>דף נחיתה למתחברים עם פרסומת/סרטון ואישור התחברות</li><li>רשימה לבנה לגישה לרשת הפנימית (NAS/שרת/מצלמות) + פעילות חיה לפי מכשיר</li><li>זיהוי ניסיונות עקיפה (VPN/Tor/DNS חלופי) והתראה על מכשיר שהשתתק</li><li>בקשת זמן נוסף מהילד → אישור/דחייה בהורה</li></ul></td>
+<td><ul><li>לראות תוכן, הודעות או סיסמאות (הכול מוצפן; רואים רק שמות אתרים)</li><li>לראות מילים שהוקלדו בחיפוש בגוגל</li><li>לשלוט במכשיר שיצא מהבית (נתונים סלולריים, Wi-Fi של חבר)</li><li>לעצור VPN או DNS שהילד הגדיר בעצמו (ללא הקשחה בנתב)</li><li>להציג הודעת חסימה בתוך אפליקציות כמו טיקטוק (שם יופיע "אין חיבור")</li><li>לדעת את דגם המכשיר המדויק (מוצג יצרן; אפשר למלא ידנית)</li></ul></td></tr></table>
+<div class="note"><b>חשוב:</b> התוכנה מוסיפה שליטה רק אחרי שמגדירים בנתב שה-DNS של כל הבית הוא השרת. ההתקנה בלבד לא משנה דבר ברשת.</div>
+
+<h1 class="pb">2. סקירה: 9 השלבים</h1>
+<ol class="chk"><li><b>הכנה:</b> איסוף פרטי הרשת (עמוד 3).</li><li><b>בחירת מקום:</b> Proxmox / Linux / Raspberry Pi / מחשב.</li><li><b>התקנה</b> של השרת — הכי פשוט בקובץ אחד (סעיף 5).</li><li><b>בדיקה ראשונה</b> – nslookup ומכשיר אחד.</li><li><b>הפעלה אוטומטית</b> של השירות.</li><li><b>העברת הרשת</b> לשרת (DNS בנתב), עם דרך חזרה.</li><li><b>הגדרות בלוח:</b> שמות, מעקב, חסימות, מכסות, התראות.</li><li><b>הקשחה</b> אחרי כמה ימים של יציבות.</li><li><b>שני מקומות:</b> שרת בכל מקום + סנכרון ביניהם (סעיף 14).</li></ol>
+<div class="ok">עד שלב 6 הרשת ממשיכה לעבוד בדיוק כרגיל. אפשר לעצור בכל שלב.</div>
+<h2>פורטים בשימוש</h2>
+<table><tr><th>פורט</th><th>תפקיד</th></tr><tr><td>53 (UDP)</td><td>שרת ה-DNS</td></tr><tr><td>80 / 443</td><td>דף הודעת החסימה (HTTP / HTTPS)</td></tr><tr><td>8080</td><td>לוח הבקרה (HTTP)</td></tr><tr><td>8443</td><td>לוח הבקרה המוצפן (HTTPS)</td></tr></table>
+<p>אל תתקינו על מכונה שמריצה כבר שירות על 53, 80 או 443 (כמו Pi-hole או שרת אתרים). בדיקה – אם יש פלט, בחרו מכונה אחרת:</p><pre>ss -lntup | grep -E ':(53|80|443) '</pre>
+
+<h1 class="pb">3. הכנה: דף נתונים למילוי</h1>
+<p>ב-Windows פתחו חלון פקודה והריצו <code>ipconfig /all</code>. מצאו את השורות Default Gateway, DHCP Server ו-DNS Servers.</p>
+<table>
+<tr><td>כתובת הנתב (Default Gateway)</td><td><span class="blank"></span></td></tr>
+<tr><td>המכשיר שמחלק כתובות (DHCP Server) – Check Point / TP-Link / אחר</td><td><span class="blank"></span></td></tr>
+<tr><td>טווח הרשת (למשל 192.168.1.x)</td><td><span class="blank"></span></td></tr>
+<tr><td>כתובת קבועה פנויה לשרת (מחוץ לטווח ה-DHCP)</td><td><span class="blank"></span></td></tr>
+<tr><td><b>ה-DNS המקורי שמוגדר היום ב-DHCP (לחזרה אחורה!)</b></td><td><span class="blank"></span></td></tr>
+<tr><td>כתובת מכשיר ההורים (לשלב ההקשחה)</td><td><span class="blank"></span></td></tr>
+</table>
+<div class="warn">סיסמאות: בחרו שתי סיסמאות שונות וארוכות – <b>סיסמת הלוח</b> ו<b>סיסמת התעודה</b> – ושמרו אותן במקום בטוח. אל תכתבו אותן על הדף הזה.</div>
+
+<h1 class="pb">4. איפה להתקין</h1>
+<table><tr><th>אפשרות</th><th>הערכה</th></tr>
+<tr><td><b>Proxmox – קונטיינר (LXC)</b></td><td><b>מומלץ</b> אם יש שרת Proxmox דלוק תמיד. צורך כ-100MB זיכרון, אפשר לצלם Snapshot וגיבוי.</td></tr>
+<tr><td>מחשב / שרת Linux</td><td>מתאים. ההתקנה זהה ל-Raspberry Pi (סעיף 5ב).</td></tr>
+<tr><td>Raspberry Pi 3/4/5</td><td>זול, שקט, כ-3 וואט. מתאים אם אין שרת אחר.</td></tr>
+<tr><td>Windows / Mac</td><td>אפשרי (Python + openssl), אבל המחשב חייב להיות דלוק ומחובר בכבל 24/7. כיבוי או שינה = אין אינטרנט בבית.</td></tr>
+<tr><td>על ה-Check Point עצמו</td><td><b>לא אפשרי.</b> מערכת סגורה; כרטיס ה-SD משמש את הציוד עצמו ואינו מריץ תוכנה חיצונית.</td></tr></table>
+
+<h1 class="pb">5. התקנה מהירה בקובץ אחד (מומלץ)</h1>
+<p>הקובץ <code>kotis-install.sh</code> מכיל את כל התוכנה. הוא מתקין ל-<code>/opt/kotis</code>, יוצר שירות בשם "קותיס ניטור רשת" שעולה אוטומטית בכל הדלקה, ומדפיס בסוף את כתובת הלוח.</p>
+<h2>Proxmox: קונטיינר בפקודה אחת</h2>
+<ol><li>העלו את <code>kotis-install.sh</code> ואת <code>kotis-proxmox.sh</code> לשרת ה-Proxmox, לאותה תיקייה.</li>
+<li>ב-<b>Shell של שרת ה-Proxmox</b> (לא בתוך קונטיינר) הריצו, עם כתובת פנויה ברשת שלכם והשער שלכם:</li></ol>
+<pre>bash kotis-proxmox.sh 192.168.100.50/24 192.168.100.1</pre>
+<p>הסקריפט מוריד תבנית Debian 12 אם חסרה, יוצר קונטיינר בשם <code>network-control</code> (1 ליבה, 512MB, 4GB), מגדיר <b>הדלקה אוטומטית</b> (Start at boot), ומתקין ומפעיל בו את התוכנה. בלי כתובת — הקונטיינר יקבל כתובת ב-DHCP, ואז חובה לשמור אותה בנתב.</p>
+<div class="note">ברירות מחדל: רשת <code>vmbr0</code>, אחסון <code>local-lvm</code>. לשינוי: <code>BRIDGE=vmbr1 STORAGE=local-zfs bash kotis-proxmox.sh ...</code>. אם הסקריפט נעצר — אפשר ליצור את הקונטיינר ידנית לפי סעיף 5א ולהריץ בתוכו את <code>kotis-install.sh</code>.</div>
+<h2>כל מחשב Linux / Raspberry Pi</h2>
+<pre>sudo bash kotis-install.sh</pre>
+<p>עם כתובת קבועה ידועה מראש: <code>sudo KOTIS_IP=192.168.1.10 bash kotis-install.sh</code></p>
+<h2>כניסה ראשונה</h2>
+<div class="warn">משתמש: <b>kuti</b> · סיסמה: <b>kuti</b>. כל מי שברשת יכול להיכנס עם ברירת המחדל — <b>החליפו מיד</b> בלשונית "⚙️ הגדרות" (סעיף 15).</div>
+<p>אחרי התקנה מהירה אפשר לדלג ישר לסעיף 8 (הגדרת ה-DNS בנתב). סעיפים 5א–7 מתארים את ההתקנה הידנית, למי שמעדיף.</p>
+<div class="note"><b>שם ברשת:</b> שמות מחשב ברשת תומכים רק באותיות אנגליות, לכן הקונטיינר נקרא <code>network-control</code>. השם "קותיס ניטור רשת" מופיע בשם השירות, בתיאור הקונטיינר ובלוח. מכל מכשיר שמשתמש בשרת כ-DNS אפשר לפתוח את הלוח גם בכתובת <code>http://kotis:8080</code>.</div>
+
+<h1 class="pb">5א. התקנה ידנית ב-Proxmox (קונטיינר)</h1>
+<h3><span class="step">1</span>הורדת תבנית</h3>
+<p>בממשק Proxmox: <b>local ← CT Templates ← Templates</b> והורידו <code>debian-12-standard</code>.</p>
+<h3><span class="step">2</span>יצירת קונטיינר (כפתור Create CT)</h3>
+<table><tr><th>לשונית</th><th>הגדרה</th></tr>
+<tr><td>General</td><td>CT ID (למשל 200), Hostname: kotis, סיסמה, Unprivileged container מסומן</td></tr>
+<tr><td>Template</td><td>debian-12-standard</td></tr><tr><td>Disks</td><td><bdi dir="ltr">4 GiB</bdi></td></tr><tr><td>CPU / Memory</td><td><bdi dir="ltr">1 core</bdi> · <bdi dir="ltr">512 MiB</bdi></td></tr>
+<tr><td>Network</td><td>Bridge: <bdi dir="ltr">vmbr0</bdi> · IPv4: Static · כתובת השרת, למשל <bdi dir="ltr">192.168.1.5/24</bdi> · Gateway: כתובת הנתב</td></tr>
+<tr><td>DNS</td><td>DNS servers: <bdi dir="ltr">1.1.1.1</bdi> (כדי שהקונטיינר לא יהיה תלוי בעצמו)</td></tr></table>
+<p>אחרי היצירה: <b>Options ← Start at boot ← Yes</b>. הפעילו את הקונטיינר.</p>
+<h3><span class="step">3</span>העתקת הקבצים</h3>
+<p>העבירו את הקבצים kidwatch.py ו-index.html אל תיקיית <code>/tmp</code> בשרת Proxmox (WinSCP או scp). אחר כך, ב-Shell של Proxmox (החליפו 200 במספר הקונטיינר):</p>
+<pre>pct exec 200 -- mkdir -p /opt/kidwatch</pre>
+<pre>pct push 200 /tmp/kidwatch.py /opt/kidwatch/kidwatch.py</pre>
+<pre>pct push 200 /tmp/index.html /opt/kidwatch/index.html</pre>
+<pre>pct enter 200</pre>
+<h3><span class="step">4</span>התקנת רכיבים (בתוך הקונטיינר)</h3>
+<pre>apt update &amp;&amp; apt install -y python3 openssl ieee-data</pre>
+<pre>ln -sf /usr/share/zoneinfo/Asia/Jerusalem /etc/localtime</pre>
+<p>הקונטיינר ממשיך לשלב 6 (בדיקה ראשונה).</p>
+
+<h1 class="pb">5ב. חלופה: מחשב Linux או Raspberry Pi</h1>
+<ol><li><b>Raspberry Pi בלבד:</b> ב-Raspberry Pi Imager בחרו Raspberry Pi OS Lite (64-bit); בהגדרות קבעו שם מחשב, משתמש וסיסמה והפעילו SSH. חברו בכבל רשת והפעילו.</li>
+<li>היכנסו אליו: <pre>ssh שם-משתמש@kotis.local</pre></li>
+<li>תנו לו כתובת קבועה: בנתב/ב-DHCP "הקצאה קבועה לפי MAC" (DHCP reservation).</li>
+<li>התקנה: <pre>sudo apt update &amp;&amp; sudo apt install -y python3 openssl ieee-data</pre><pre>sudo timedatectl set-timezone Asia/Jerusalem</pre></li>
+<li>העתקת הקבצים מהמחשב שלכם: <pre>scp -r kidwatch שם-משתמש@kotis.local:~/</pre></li></ol>
+<p>בהפעלות בהמשך השתמשו ב-<code>sudo</code> לפני הפקודה, והחליפו את הנתיב <code>/opt/kidwatch</code> ב-<code>/home/שם-משתמש/kidwatch</code>.</p>
+<h2>5ג. Windows / Mac</h2>
+<p>התקינו Python 3 ו-openssl (ב-Windows: Git for Windows כולל openssl). הריצו חלון פקודה כמנהל (Administrator) ואת הפקודה מסעיף 6. אם פורט 80 תפוס הוסיפו <code>--block-port 8081</code>. כבו שינה והגדירו כתובת קבועה.</p>
+
+<h1 class="pb">6. בדיקה ראשונה</h1>
+<h3><span class="step">1</span>הרצה ידנית</h3>
+<pre>cd /opt/kidwatch &amp;&amp; KOTIS_CA_PASS='סיסמה-לתעודה' python3 kidwatch.py --password 'סיסמה-ארוכה-ללוח'</pre>
+<p>אמורות להופיע שורות כמו "DNS מאזין על :53" ו"דף חסימה על :80".</p>
+<h3><span class="step">2</span>בדיקת DNS (ממחשב אחר ברשת)</h3>
+<pre>nslookup google.com 192.168.1.5</pre>
+<p>אם מתקבלת כתובת IP – ה-DNS עובד. פתחו בדפדפן <code>http://192.168.1.5:8080</code> והתחברו (ברירת מחדל: משתמש <b>kuti</b>, סיסמה <b>kuti</b>; אם הפעלתם עם <code>--password</code> — הסיסמה שבחרתם).</p>
+<h3><span class="step">3</span>בדיקה על מכשיר אחד בלבד</h3>
+<p>במחשב אחד הגדירו DNS ידני לכתובת השרת: Windows ← הגדרות רשת ← המתאם ← Properties ← IPv4 ← Use the following DNS server addresses. גלשו כמה אתרים ובדקו שהמחשב מופיע בלוח. כאן כדאי להתנסות בשמות, חסימה לדוגמה ומכסות, לפני הילדים.</p>
+<div class="note">אם אין תשובה: ודאו שפורט 53 לא תפוס (<code>ss -lunp | grep :53</code>), ושחומת אש במכונה לא חוסמת. עצרו את התוכנית ב-Ctrl+C.</div>
+
+<h1 class="pb">7. הפעלה אוטומטית (שירות)</h1>
+<p>בתוך הקונטיינר (או עם sudo ב-Pi/Linux). קובץ סיסמאות:</p>
+<pre>cat &gt; /etc/kotis.env &lt;&lt;'EOF'
+KOTIS_CA_PASS=סיסמה-לתעודה
+KIDWATCH_PASSWORD=סיסמה-ארוכה-ללוח
+EOF</pre>
+<pre>chmod 600 /etc/kotis.env</pre>
+<p>הגדרת השירות (בהתחלה בלי הגבלות IP):</p>
+<pre>cat &gt; /etc/systemd/system/kotis.service &lt;&lt;'EOF'
+[Unit]
+Description=Kotis
+After=network-online.target
+Wants=network-online.target
+[Service]
+WorkingDirectory=/opt/kidwatch
+EnvironmentFile=/etc/kotis.env
+ExecStart=/usr/bin/python3 /opt/kidwatch/kidwatch.py
+Restart=always
+[Install]
+WantedBy=multi-user.target
+EOF</pre>
+<pre>systemctl daemon-reload &amp;&amp; systemctl enable --now kotis</pre>
+<pre>systemctl status kotis</pre>
+<div class="ok">עכשיו צלמו <b>Snapshot</b> של הקונטיינר ב-Proxmox (Container ← Snapshots) – נקודת חזרה בטוחה.</div>
+<div class="note">שמירת סיסמת התעודה בקובץ מחלישה מעט את ההגנה אם מעתיקים את הדיסק. הקובץ נגיש רק למנהל המערכת, וזו פשרה סבירה לשירות אוטומטי.</div>
+
+<h1 class="pb">8. העברת כל הרשת לשרת (DNS בנתב)</h1>
+<p>זה הרגע שבו המערכת "שולטת". נכנסים להגדרות ה-DHCP של <b>המכשיר שמחלק כתובות</b> (לפי סעיף 3) ומגדירים:</p>
+<ul><li><b>Primary DNS = כתובת השרת</b> (למשל 192.168.1.5).</li><li>Secondary DNS: ראו להלן.</li></ul>
+<table><tr><th>המכשיר</th><th>איפה בדרך כלל</th></tr>
+<tr><td>TP-Link</td><td>Network או DHCP ← DHCP Settings ← Primary DNS</td></tr>
+<tr><td>Check Point (Spark / SMB 1500)</td><td>Local Network או LAN ← DHCP ← DNS servers. שמות התפריטים משתנים בין גרסאות.</td></tr></table>
+<p>לאחר השינוי נתקו וחברו מחדש את המכשירים (או המתינו לחידוש ההשכרה). בלוח יתחילו להופיע מכשירים.</p>
+<h2>DNS משני: בחירה</h2>
+<table><tr><th>בלי DNS משני</th><th>עם DNS משני (למשל 1.1.1.1)</th></tr>
+<tr><td>אי אפשר לעקוף. אם השרת כבוי – אין אינטרנט בבית.</td><td>האינטרנט ממשיך לעבוד כשהשרת נופל, אבל מכשיר יכול לפעמים לעבור אליו ולעקוף חסימות.</td></tr></table>
+<p><b>המלצה:</b> להתחיל עם משני בשבועות הראשונים, ולהסירו כשהכול יציב.</p>
+<div class="warn"><b>חזרה אחורה (תוך דקה):</b> בהגדרות ה-DHCP החזירו את ה-DNS שרשמתם בסעיף 3, ושמרו. נתקו וחברו מכשירים. הרשת חוזרת למצב הקודם.</div>
+
+<h1 class="pb">9. הגדרות בלוח (בסדר הזה)</h1>
+<p>פתחו <code>http://כתובת-השרת:8080</code> והיכנסו (ברירת מחדל: משתמש <b>kuti</b>, סיסמה <b>kuti</b> — מחליפים בלשונית "הגדרות").</p>
+<ol>
+<li><b>מכשירים:</b> לחצו על שורה ← הזינו שם, <b>"שייך ל"</b> (שם הילד), סוג ודגם. בלי שיוך, חסימות ומכסות לפי ילד לא יעבדו. טלפונים משתמשים ב-MAC אקראי לכל רשת – נותנים שם פעם אחת.</li>
+<li><b>רשימת מעקב:</b> סמנו אתרים (כפתור "👁 סמן" בהיסטוריה) או מילות מפתח. כשמכשיר נכנס – קופצת התראה עם צליל ונשמרת בלשונית "התראות".</li>
+<li><b>חסימות והפניות:</b> כפתור "+ חסימה". בחרו אתר או אפליקציה שלמה (כפתורי TikTok, Instagram, Discord, Roblox, YouTube), על מי חל (כל הבית / ילד / מכשיר), <b>שעות וימים</b> (גם 22:00–06:00), <b>פטורים</b>, והודעה אישית עם כותרת, טקסט וקובץ וידאו/שמע. הזינו <code>*</code> כאתר לחסימת כל האינטרנט (למשל בשעות שינה).</li>
+<li><b>הסרת חסימה מילד/מכשיר:</b> בפאנל של מכשיר – "הסר חסימה ממכשיר זה". אפשר לבטל בלחיצה.</li>
+<li><b>זמן מסך:</b> "מכסה חדשה" – ילד, דקות ביום (א׳–ה׳) ודקות לשישי–שבת, אתרים שנשארים פתוחים (לימודים), הודעה. כפתורי "+15 / +30" מוסיפים זמן להיום. זו הערכה לפי גלישה פעילה ברשת הבית בלבד.</li>
+</ol>
+<div class="ok">אלה ההגדרות הבסיסיות. תכונות נוספות — חיפוש בטוח, הפניה לפי שעות, דוח שבועי, פעולות מהירות, זיהוי עקיפה והתראת מכשיר שהשתתק, בקשת זמן נוסף ועוד — מפורטות ב<b>סעיף 15</b>.</div>
+<div class="note"><b>טיקטוק ואפליקציות:</b> חוסמים את כל הדומיינים של האפליקציה (כפתורי החבילות מוסיפים אותם). בתוך האפליקציה יופיע "אין חיבור", לא ההודעה שלכם – הן מתעלמות מתעודות מותקנות. ההודעה תופיע בדפדפן. להודעה בתוך האפליקציה השתמשו בכלי ההורים של הטלפון (Screen Time ב-iPhone, Family Link ב-Android).</div>
+
+<h1 class="pb">10. התקנת תעודה (להודעות חסימה ב-HTTPS)</h1>
+<p>רק כדי שדף ההודעה יופיע באתרי HTTPS בדפדפן. החסימה עצמה עובדת גם בלי זה. התעודה נוצרת אוטומטית בהרצה הראשונה. את הקובץ מורידים מ-<code>http://כתובת-השרת/ca.crt</code> (iPhone: <code>/ca.mobileconfig</code>) או מהכרטיס בלשונית "חסימות והפניות".</p>
+<table><tr><th>מכשיר</th><th>שלבים</th></tr>
+<tr><td>iPhone / iPad</td><td>הורדת הפרופיל ← הגדרות ← "פרופיל הורד" ← התקן ← הגדרות ← כללי ← אודות ← הגדרות אמון בתעודות ← הפעלת Kotis Home Protection CA.</td></tr>
+<tr><td>Android</td><td>הגדרות ← אבטחה ← הצפנה ואישורים ← התקנת אישור ← אישור CA ← בחירת הקובץ שהורד.</td></tr>
+<tr><td>Windows</td><td>פתיחת הקובץ ← התקן אישור ← "רשויות אישורים בסיס מהימנות".</td></tr>
+<tr><td>Mac</td><td>פתיחה ← Keychain ← הגדרה ל-Always Trust.</td></tr></table>
+<p><b>הנחיה אוטומטית:</b> בפאנל של מכשיר סמנו "הצג למכשיר הזה חלון התחברות לרשת". המכשיר יקבל הודעת "התחברות לרשת" עם דף בעברית וכפתור הורדה (או פתחו <code>/setup</code>). ההתקנה עצמה דורשת אישור ידני. כבו את הסימון אחרי ההתקנה.</p>
+<div class="warn"><b>אבטחה:</b> הקובץ <code>ca/ca.key</code> (מוצפן בסיסמה) הוא רגיש – מי שמחזיק בו וגם יודע את הסיסמה יכול להתחזות לאתרים במכשירים שסומכים על התעודה. אל תעתיקו אותו. תעודות האתרים תקפות ל-90 יום.</div>
+
+<h1 class="pb">11. התראות לטלפון</h1>
+<p>בלשונית "רשימת מעקב": כרטיס "התראה לטלפון". אפשר ערוץ אחד או שניים:</p>
+<ul><li><b>ntfy:</b> התקינו את אפליקציית ntfy (Android/iPhone), לחצו "אקראי" ליצירת שם נושא ארוך, והירשמו לאותו נושא באפליקציה.</li>
+<li><b>Telegram:</b> צרו בוט מול <code>@BotFather</code>, שלחו לו הודעה, והזינו את ה-token ואת ה-Chat ID.</li></ul>
+<p>לחצו "שלח הודעת בדיקה". ההודעה עוברת דרך השירות שבחרתם ולכן כוללת את שם הבן ושם האתר; אפשר לבחור שלא לכלול את שם האתר, או להתקין שרת ntfy ביתי.</p>
+
+<h1 class="pb">12. הקשחה (אחרי כמה ימים של יציבות)</h1>
+<ol class="chk"><li>הגבלת הלוח למכשירי ההורים ו-HTTPS בלבד: ב-<code>kotis.service</code> שנו את שורת ExecStart והוסיפו בסופה:
+<pre>--admin-ips 192.168.1.10 --admin-https-only</pre> ואז <pre>systemctl daemon-reload &amp;&amp; systemctl restart kotis</pre></li>
+<li>הלוח זמין אז ב-<code>https://כתובת-השרת:8443</code> (התקינו את התעודה במכשיר ההורים).</li>
+<li>בנתב/Check Point: חסימת יציאה לפורט 53 (UDP/TCP) ול-TCP 853 מכל מכשיר חוץ מהשרת. כך ילד לא יעקוף עם DNS משלו.</li>
+<li>כיבוי "DNS מאובטח / DNS over HTTPS" בדפדפנים ובטלפונים של הילדים.</li>
+<li>הסרת ה-DNS המשני מההגדרות (אם בחרתם) – רק כשהשרת יציב.</li>
+<li>נעילת כניסה: 5 סיסמאות שגויות = חסימת ה-IP ל-15 דקות (אוטומטי).</li></ol>
+
+<h1 class="pb">13. פתרון תקלות</h1>
+<table><tr><th>תקלה</th><th>מה לבדוק</th></tr>
+<tr><td>אין אינטרנט בכל הבית</td><td>האם Proxmox והקונטיינר פועלים? <code>systemctl status kotis</code>. אם לא מצליחים לתקן מהר – <b>החזירו את ה-DNS המקורי בנתב</b>.</td></tr>
+<tr><td>מכשיר לא מופיע בלוח</td><td>המכשיר עדיין משתמש ב-DNS ישן: נתקו וחברו מחדש. בדקו שאין DNS ידני במכשיר, ושאינו ב-VPN.</td></tr>
+<tr><td>השירות לא עולה</td><td><code>journalctl -u kotis -n 50</code>. סיבה נפוצה: פורט 53/80/443 תפוס.</td></tr>
+<tr><td>הלוח לא נפתח</td><td>האם הגדרתם <code>--admin-ips</code>? זה חוסם מכשירים אחרים. נסו מהמכשיר המותר.</td></tr>
+<tr><td>חסימה לא עובדת</td><td>האם הכלל פעיל כעת (שעות/ימים)? האם המכשיר מקבל DNS מהשרת? באפליקציות – חסמו את כל הדומיינים וראו "פעילות חיה".</td></tr>
+<tr><td>הודעת חסימה לא מוצגת ב-HTTPS</td><td>התעודה לא מותקנת, או שזו אפליקציה, או שמדובר במכסה שנגמרה (שם HTTPS מציג שגיאת חיבור).</td></tr>
+<tr><td>זמני המכסה/חסימה שגויים</td><td>בדקו אזור זמן בשרת: <code>date</code>.</td></tr>
+<tr><td>התעודה לא נוצרת</td><td>חסר openssl, או שמפתח ה-CA מוצפן ולא הוגדר KOTIS_CA_PASS.</td></tr></table>
+<h2>פקודות שימושיות</h2>
+<pre>systemctl restart kotis          # הפעלה מחדש
+journalctl -u kotis -n 50        # יומן אחרון
+cp /opt/kidwatch/kidwatch.db /root/kidwatch.db.bak   # גיבוי הנתונים</pre>
+<p><b>עדכון גרסה:</b> החליפו את kidwatch.py ו-index.html בתיקייה והריצו <code>systemctl restart kotis</code>. הנתונים והתעודה נשארים. <b>גיבוי:</b> Proxmox ← Backup של הקונטיינר (כולל נתונים ותעודה – שמרו במקום בטוח).</p>
+
+<h1 class="pb">14. שני מקומות: סנכרון בין הבית למקום הנוסף</h1>
+<p>כשהילדים נמצאים בשני מקומות, מתקינים <b>שרת בכל מקום</b> (כל אחד עם ה-DNS של המקום שלו), ומחברים ביניהם. אחרי החיבור:</p>
+<ul><li><b>מכסת זמן אחת לילד</b> – הדקות מכל המקומות נספרות יחד.</li><li><b>חוקים, חסימות, מכסות ורשימת מעקב</b> נערכים במקום אחד (הראשי) ומועתקים אוטומטית לשני, כולל קבצי הוידאו/שמע.</li><li>בלשונית "מכשירים" מופיעה גם רשימת המכשירים של המקום השני.</li></ul>
+<div class="note">חשוב: הסנכרון עובד לפי <b>שם הילד</b> ("שייך ל"), ולכן שייכו מכשירים לילדים בשני המקומות עם <b>אותו כתיב בדיוק</b>. טלפון משתמש ב-MAC שונה בכל רשת, אז צריך לתת לו שם פעם אחת בכל מקום.</div>
+<h3><span class="step">1</span>רשת פרטית בין השרתים (Tailscale – חינמי)</h3>
+<p>במקום לחשוף שרתים לאינטרנט, מחברים אותם ברשת פרטית מוצפנת. צרו חשבון חינמי ב-tailscale.com, ואז בכל אחד משני השרתים:</p>
+<pre>curl -fsSL https://tailscale.com/install.sh | sh</pre>
+<pre>tailscale up</pre>
+<p>תוצג כתובת – פתחו אותה בדפדפן ואשרו את המכשיר (עם אותו חשבון בשני השרתים). אחר כך רשמו את כתובת ה-Tailscale של כל שרת (מתחילה ב-100.):</p>
+<pre>tailscale ip -4</pre>
+<table><tr><td>כתובת Tailscale של שרת הבית (הראשי)</td><td><span class="blank"></span></td></tr><tr><td>כתובת Tailscale של שרת המקום הנוסף</td><td><span class="blank"></span></td></tr></table>
+<div class="warn"><b>קונטיינר ב-Proxmox:</b> Tailscale צריך הרשאה להתקן הרשת. <b>לפני</b> ההתקנה, בשרת Proxmox (לא בתוך הקונטיינר), הוסיפו לסוף הקובץ <code>/etc/pve/lxc/200.conf</code> (במקום 200 – מספר הקונטיינר) שתי שורות, והפעילו את הקונטיינר מחדש:
+<pre>lxc.cgroup2.devices.allow: c 10:200 rwm
+lxc.mount.entry: /dev/net/tun dev/net/tun none bind,create=file</pre></div>
+<h3><span class="step">2</span>מפתח משותף (זהה בשני השרתים)</h3>
+<p>צרו מפתח פעם אחת והעתיקו את אותו ערך לשני השרתים:</p>
+<pre>openssl rand -hex 24</pre>
+<p>בקובץ <code>/etc/kotis.env</code> בשני השרתים הוסיפו שורה (אותו ערך):</p>
+<pre>KOTIS_PEER_KEY=המפתח-שנוצר</pre>
+<h3><span class="step">3</span>הגדרת השירות</h3>
+<p>בקובץ <code>/etc/systemd/system/kotis.service</code> מוסיפים בסוף שורת ExecStart:</p>
+<table><tr><th>שרת</th><th>מוסיפים</th></tr>
+<tr><td>הבית (ראשי)</td><td><pre style="margin:0">--peer http://כתובת-Tailscale-של-המקום-הנוסף:8080 --site-name בית</pre></td></tr>
+<tr><td>המקום הנוסף (עוקב)</td><td><pre style="margin:0">--peer http://כתובת-Tailscale-של-הבית:8080 --follow --site-name משרד</pre></td></tr></table>
+<pre>systemctl daemon-reload &amp;&amp; systemctl restart kotis</pre>
+<p>בדיקה: בלשונית "מכשירים" בכל לוח אמור להופיע כרטיס "🌐 שם המקום השני · מחובר". אם כתוב "אין חיבור" – בדקו שני השרתים ב-<code>tailscale status</code> ושהמפתח זהה.</p>
+<h3><span class="step">4</span>תעודה אחת לשני המקומות (מומלץ)</h3>
+<p>כדי שמכשיר שנוסע בין המקומות לא יצטרך שתי תעודות: <b>לפני ההפעלה הראשונה</b> בשרת השני, העתיקו אליו את התיקייה <code>ca/</code> מהשרת הראשון (שני המקומות שלכם; שמרו עליה):</p>
+<pre>scp -r /opt/kidwatch/ca root@כתובת-Tailscale-של-השרת-השני:/opt/kidwatch/</pre>
+<div class="ok"><b>כללי עבודה:</b> עורכים חוקים, מכסות ומעקב <b>רק בשרת הראשי</b> (בית). בשרת העוקב, שינויים בהם נדרסים כל דקה. שמות ושיוך מכשירים, והתראות לטלפון – מגדירים בכל שרת בנפרד.</div>
+<div class="note">הסנכרון מוגן במפתח, ורץ בתוך רשת Tailscale המוצפנת. אל תחשפו את פורט 8080 לאינטרנט.</div>
+
+<h1 class="pb">15. תכונות מתקדמות בלוח</h1>
+<p>כל אלה נמצאות בלוח הבקרה, מחולקות ללשוניות. אפשר להתחיל פשוט ולהוסיף אותן בהדרגה.</p>
+
+<h2>גישה לרשת הפנימית (רשימה לבנה)</h2>
+<p>לשונית "חסימות והפניות" → כרטיס 🔒. מסמנים אילו מכשירים/ילדים מורשים להגיע לשירותים הפנימיים בבית (שרת, NAS, מצלמות, Proxmox). מכשיר שאינו ברשימה שמנסה לפתוח <b>שם</b> פנימי (שמצביע לכתובת פרטית 10.x / 172.16–31.x / 192.168.x) מקבל "לא נמצא", בעוד אתרי האינטרנט הרגילים ממשיכים לעבוד. מתאים לבידוד מכשירי ילדים/אורחים שמחוברים ל-Wi-Fi.</p>
+<div class="warn"><b>חסימה מלאה דורשת גם את הנתב:</b> החסימה בלוח היא <b>לפי שם</b> בלבד — מכשיר שמכיר כתובת IP פנימית יכול עדיין לנסות להגיע אליה ישירות, וזאת ה-DNS לא עוצר. לבידוד אמיתי הוסיפו אחת מאלה:</div>
+<ul>
+<li><b>Wi-Fi הכי פשוט:</b> הפעילו "Client Isolation" / "AP Isolation", או חברו ילדים/אורחים ל<b>רשת אורחים נפרדת</b>. ב-TP-Link: Guest Network דלוק + "Allow guests to access my local network" = כבוי.</li>
+<li><b>Check Point:</b> כלל Firewall שמתיר רק את ה-MAC/כתובות שברשימה אל רשת ה-LAN, ו-Drop לשאר. שרת קותיס חייב להיות ברשימת המורשים.</li>
+</ul>
+<p>כפתור "📋 הצג הנחיות לנתב" בכרטיס מדפיס את הכללים המדויקים עם ה-MAC שסימנתם, מוכן להעתקה.</p>
+
+<h2>⚙️ הגדרות: סיסמה וכתובת IP</h2>
+<ul><li><b>שם משתמש וסיסמה:</b> מזינים את הסיסמה הנוכחית, שם משתמש וסיסמה חדשה (לפחות 4 תווים; מומלץ ארוכה). אחרי השמירה הדפדפן יבקש להתחבר מחדש.</li>
+<li><b>כתובת ה-IP הפנימית של השרת:</b> בוחרים מהרשימה או מקלידים. זו הכתובת שאליה מופנים מכשירים לדפי החסימה והנחיתה, והיא הכתובת שמגדירים כ-DNS בנתב. היא חייבת להיות מוגדרת בפועל על השרת וקבועה — הלוח לא משנה את כתובת המחשב עצמו.</li></ul>
+
+<h2>📣 דף נחיתה למתחברים (Wi-Fi)</h2>
+<p>לשונית "דף נחיתה". מכשיר שמתחבר לרשת רואה קודם את הדף שלכם, ורק אחרי לחיצה על כפתור האישור מקבל גלישה. מגדירים: כותרת, כיתוב/תנאי שימוש, <b>תמונה, סרטון או פרסומת</b> (עם קישור בלחיצה, לא חובה), טקסט הכפתור, ו<b>קוד גישה</b> (לא חובה — רק מי שיודע את הקוד מתחבר).</p>
+<ul><li><b>חל על:</b> "מכשירים חדשים בלבד" (מומלץ) או "כל המכשירים".</li>
+<li><b>אישור מחדש:</b> פעם אחת, או כל שעה / 12 שעות / יום / שבוע.</li>
+<li><b>פטורים</b> ורשימת המכשירים שאישרו, עם "בטל אישור" ו"אפס אישורים".</li></ul>
+<div class="warn"><b>מגבלות:</b> באתרי HTTPS יופיע לפני האישור "שגיאת חיבור" ולא הדף — הדף קופץ בחלון "התחברות לרשת" של הטלפון או בכל אתר http. מכשירים בלי דפדפן (טלוויזיה, מדפסת, מצלמות) חייבים להיות ברשימת הפטורים אם בוחרים "כל המכשירים", אחרת יישארו בלי אינטרנט. מי שמגדיר DNS אחר ידנית עוקף את הדף, אלא אם פורט 53 חסום בנתב (סעיף 12).</div>
+
+<h2>הפניה מתוך הפעילות החיה</h2>
+<p>בכל שורה ב"פעילות חיה" יש כפתור <b>"↪ הפנה"</b>. בשדה "הפנה אל" מדביקים קישור מלא, או מקלידים כמה אותיות ובוחרים מההצעות שמופיעות (אתרים מההיסטוריה שלכם ואתרים מוכרים). אפשר להחיל על מכשיר אחד, על ילד או על כל הבית, ולפי שעות.</p>
+
+<h2>פעילות חיה לפי מכשיר</h2>
+<p>לשונית "פעילות חיה". בוחרים מכשיר או ילד מהרשימה הנפתחת כדי לראות <b>בלייב</b> לאן בדיוק הוא פונה כרגע, עם רענון אוטומטי כל 2 שניות. כל שורה מציגה את המכשיר, האתר והפעולה: רגיל, נחסם, הופנה, חיפוש בטוח, רשת פנימית ✋ או עקיפה.</p>
+
+<h2>חיפוש בטוח (SafeSearch)</h2>
+<p>לשונית "חסימות והפניות" → כרטיס SafeSearch. מכריח מצב בטוח בגוגל, יוטיוב, בינג ו-DuckDuckGo — מסנן תוצאות ותמונות למבוגרים בלי לחסום את האתר כולו. אפשר להחריג ילד/מכשיר בוגר. עובד ברקע מול שמות ה-forcesafesearch של כל מנוע.</p>
+
+<h2>הפניה לפי שעות (למשל בזמן שיעורי בית)</h2>
+<p>בכל חוק הפניה אפשר להגדיר ימים ושעות. לדוגמה: בין 16:00 ל-18:00 כל כניסה ליוטיוב מועברת לאתר לימודי. מחוץ לשעות — החוק לא פעיל. תומך בחציית חצות (למשל 21:00–06:30).</p>
+
+<h2>מכסת זמן מסך יומית</h2>
+<p>לשונית "זמן מסך". מגדירים דקות ליום לכל ילד (ואפשר ערך נפרד לסופ"ש). המכסה נספרת לפי "דקות פעילוּת" (דקות שבהן היה שימוש אמיתי), מאוחדת בין כל המכשירים של אותו ילד, וגם בין הבית למקום הנוסף (סעיף 14). אפשר להחריג מכשיר/ילד.</p>
+
+<h2>פעולות מהירות: השהיה ו"לילה טוב"</h2>
+<p>בלשונית "זמן מסך", כרטיס פעולות מהירות. בוחרים יעד (כל הבית / ילד / מכשיר) ולוחצים:</p>
+<ul><li><b>השהיה</b> — חוסם גלישה לפרק זמן (למשל ארוחת ערב). מתבטל לבד בסוף הזמן, או ידנית.</li>
+<li><b>לילה טוב</b> — חוסם בשעות הלילה (ברירת מחדל 21:00–06:30) עד שמבטלים.</li></ul>
+
+<h2>דוחות ודוח שבועי אוטומטי</h2>
+<p>לשונית "דוחות". סיכום לכל ילד: דקות שימוש, ממוצע, חסימות, התראות ואתרים נפוצים. אפשר להפעיל שליחה שבועית אוטומטית לטלפון ביום ובשעה שתבחרו.</p>
+
+<h2>זיהוי ניסיונות עקיפה (VPN / DNS חלופי)</h2>
+<p>לשונית "רשימת מעקב". "התראה בלבד" או "התראה + חסימה" כשמכשיר פונה ל-VPN, Tor או DNS מוצפן חלופי מרשימת שירותים מוכרים. אפשר להחריג מכשירי הורים.</p>
+<div class="note"><b>התראה על מכשיר "שהשתתק":</b> באותו כרטיס אפשר להפעיל התראה כשמכשיר <b>מחובר לרשת אך הפסיק לשאול את השרת</b> מעבר לסף דקות שתבחרו (ברירת מחדל 20). זה סימן <i>אפשרי</i> לכך שעבר ל-DNS אחר/VPN. כדי לצמצם טעויות, המערכת מתריעה רק על מכשיר ששאל את השרת בעבר ואז נדם, ושולחת לכל היותר התראה אחת ל-6 שעות לאותו מכשיר. ייתכנו עדיין התראות שווא כשמכשיר פשוט מחובר ולא גולש.</div>
+<div class="warn">גם עם הזיהוי — ההגנה החזקה היא חסימת פורט <b>53</b> (ו-<b>853</b>) בנתב (סעיף 12), כך שאין למכשיר "לאן להשתתק".</div>
+
+<h2>קטגוריות מוכנות</h2>
+<p>בחלון חסימה/הפניה יש כפתורי קטגוריה (🔞 מבוגרים, 🎰 הימורים) שממלאים רשימת דומיינים לדוגמה. אלו רשימות התחלה קצרות — הוסיפו דומיינים לפי מה שתראו ב"פעילות חיה".</p>
+
+<h2>בקשת זמן נוסף</h2>
+<p>כשילד מגיע למכסה, דף החסימה מציג כפתורי "בקשה ל-15 / 30 דקות". הבקשה שולחת התראה לטלפון ההורה ומופיעה בראש לשונית "זמן מסך" — אישור מוסיף את הדקות למכסת היום, דחייה סוגרת את הבקשה.</p>
+
+<h2>התראה על מכשיר חדש</h2>
+<p>מופעלת כברירת מחדל (לשונית "רשימת מעקב"). כשמכשיר שלא נראה קודם מתחבר — נשלחת התראה כדי שתזהו מיד חיבור לא מוכר ותתנו לו שם ושיוך.</p>
+
+<h2>שמירת היסטוריה (כונן קטן)</h2>
+<p>לשונית "דוחות": בוחרים כמה זמן לשמור היסטוריה (7/30/90 יום / שנה / ללא הגבלה). היסטוריה ישנה נמחקת אוטומטית והמסד נשאר קטן — ההגדרות, החוקים והמכסות תמיד נשמרים.</p>
+
+<h1 class="pb">16. כרטיס חירום: איך מחזירים הכול לרגיל</h1>
+<div class="warn" style="font-size:13pt">
+<ol><li>היכנסו להגדרות ה-DHCP של הנתב / ה-Check Point.</li>
+<li>החזירו את ה-DNS למה שרשמתם בסעיף 3: <span class="blank"></span></li>
+<li>שמרו. נתקו וחברו מחדש את המכשירים (או כבו והדליקו Wi-Fi).</li>
+<li>האינטרנט חוזר לעבוד כמו לפני ההתקנה. השרת אפשר לעצור: <code>systemctl stop kotis</code>.</li></ol></div>
+<p style="margin-top:14mm;color:#6f6a94">קותיס מערכות הגנה מתקדמות · המערכת מיועדת לניהול הרשת הביתית של הורים לילדיהם הקטינים בלבד. מומלץ לשלב שיחה פתוחה עם הילדים לצד הכלי.</p>
+</body></html>
