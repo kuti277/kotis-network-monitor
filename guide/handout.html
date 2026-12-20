@@ -64,23 +64,18 @@ sudo bash kotis-install.sh</pre>
 <tr><td>⚙️ הגדרות</td><td>שינוי שם משתמש וסיסמה, ובחירת כתובת ה-IP של השרת.</td></tr></table>
 <div class="note"><b>אתרי HTTPS:</b> כשאתר חסום, הדפדפן יציג לרוב "לא ניתן להתחבר" ולא את ההודעה שלכם; האתר עדיין חסום. כדי להציג הודעה בדפדפן מתקינים את התעודה של הבית במכשירי המשפחה בלבד (לשונית חסימות והפניות ← קישור התעודה).</div>
 
-<h1 class="pb">5. המפתחות והגיבוי</h1>
-<p>המערכת יוצרת "תעודה ביתית" עם מפתח מוצפן, ושומרת חוקים ונתונים במסד. כל אלה נמצאים רק על השרת:</p>
-<table><tr><th>מה</th><th>איפה</th></tr>
-<tr><td>מפתח ותעודה (<code>ca.key</code>)</td><td><code>/opt/kotis/ca/</code></td></tr>
-<tr><td>סיסמת המפתח (<code>KOTIS_CA_PASS</code>)</td><td><code>/etc/kotis.env</code></td></tr>
-<tr><td>חוקים, מכסות, מכשירים</td><td><code>/opt/kotis/kidwatch.db</code></td></tr></table>
-<div class="warn">אסור להעלות אותם ל-GitHub או לשתף אותם — ודאי לא בריפו ציבורי. מי שמחזיק במפתח ובסיסמה יכול להתחזות לאתרים במכשירים שהתקינו את התעודה.</div>
-<h2>גיבוי מוצפן</h2>
+<h1 class="pb">5. גיבוי</h1>
+<p><b>מה שווה לגבות:</b> הקובץ <code>/opt/kotis/kidwatch.db</code> — שמות המכשירים, השיוך לילדים, חסימות, מכסות והתראות. אם הוא אובד, מגדירים מחדש.</p>
+<p><b>המפתחות אינם חיוניים:</b> כל שרת יוצר מפתח תעודה משלו, ואם הוא אובד נוצר חדש. צריך רק להתקין מחדש את התעודה במכשירי המשפחה, כדי שהודעות חסימה באתרי HTTPS יוצגו שוב. אם לא התקנתם תעודה בכלל — אין מה לגבות.</p>
+<h2>הדרך הפשוטה</h2>
+<ul><li><b>Proxmox:</b> Datacenter ← Backup ← Add, גיבוי שבועי של הקונטיינר, ו-Protection = Yes בקונטיינר.</li>
+<li><b>Linux / Windows:</b> מעתיקים מדי פעם את <code>kidwatch.db</code> למקום אחר.</li>
+<li><b>גיבוי מוצפן (לא חובה), כולל מפתחות:</b></li></ul>
 <pre>curl -fsSL -O https://raw.githubusercontent.com/kuti277/kotis-network-monitor/main/dist/kotis-backup.sh
 sudo bash kotis-backup.sh</pre>
-<p>בוחרים סיסמת גיבוי (10 תווים ומעלה) ומתקבל קובץ מוצפן. שמרו אותו בשני מקומות (דיסק חיצוני + ענן פרטי). הקובץ המוצפן בטוח להעלאה לענן פרטי, אבל <b>סיסמת הגיבוי לא נשמרת בשום מקום</b> — רשמו אותה במנהל סיסמאות.</p>
-<h2>שחזור</h2>
-<pre>curl -fsSL -O https://raw.githubusercontent.com/kuti277/kotis-network-monitor/main/dist/kotis-restore.sh
-sudo bash kotis-install.sh
-sudo bash kotis-restore.sh קובץ-הגיבוי.tar.gz.enc</pre>
-<p>ב-Proxmox מומלץ גם גיבוי שבועי של הקונטיינר (Datacenter ← Backup) והפעלת Protection על הקונטיינר.</p>
-<p><b>עדכון גרסה:</b> מריצים שוב את פקודות ההתקנה. המפתחות והנתונים לא נמחקים.</p>
+<p>שחזור: <code>sudo bash kotis-install.sh</code> ואז <code>sudo bash kotis-restore.sh קובץ.tar.gz.enc</code>. סיסמת הגיבוי אינה נשמרת בשום מקום — רשמו אותה במנהל סיסמאות.</p>
+<div class="warn">לא מעלים את <code>kidwatch.db</code> או קבצי מפתח ל-GitHub או לריפו ציבורי.</div>
+<p><b>עדכון גרסה:</b> מריצים שוב את פקודות ההתקנה. הנתונים לא נמחקים.</p>
 
 <h1 class="pb">6. תקלות וחזרה לרגיל</h1>
 <table><tr><th>בעיה</th><th>פתרון</th></tr>

@@ -332,29 +332,17 @@ python kidwatch.py --server-ip 192.168.1.10</pre>
 <h2>אחרי ההתקנה (בכל הדרכים)</h2>
 <ol class="chk"><li>פתחו <code>http://כתובת-השרת:8080</code>, משתמש <b>kuti</b> וסיסמה <b>kuti</b>.</li><li><b>החליפו סיסמה</b> בלשונית ⚙️ הגדרות (הריפו ציבורי, ולכן ברירת המחדל ידועה לכולם).</li><li>הגדירו את ה-DNS בנתב לכתובת השרת (סעיף 8).</li><li>הריצו את הגיבוי הראשון (סעיף 17).</li></ol>
 
-<h1 class="pb">17. מפתחות, סיסמאות וגיבוי</h1>
-<h2>מה חשוב לשמור</h2>
-<table><tr><th>מה</th><th>איפה</th><th>למה חשוב</th></tr>
-<tr><td>מפתח התעודה <code>ca.key</code> + התעודה</td><td><code>/opt/kotis/ca/</code> (Windows: <code>C:\kotis\ca\</code>)</td><td>מי שמחזיק בו <b>וגם</b> יודע את הסיסמה יכול להתחזות לאתרים במכשירים שהתקינו את התעודה. הוא מוצפן.</td></tr>
-<tr><td>סיסמת המפתח <code>KOTIS_CA_PASS</code></td><td><code>/etc/kotis.env</code> (Windows: משתנה מערכת)</td><td>בלעדיה המפתח לא נפתח.</td></tr>
-<tr><td>מסד הנתונים <code>kidwatch.db</code></td><td><code>/opt/kotis/</code></td><td>חוקים, מכסות, מכשירים, היסטוריה, וגיבוב סיסמת הלוח.</td></tr>
-<tr><td>מפתח סנכרון <code>KOTIS_PEER_KEY</code></td><td><code>/etc/kotis.env</code></td><td>זהה בשני המקומות (סעיף 14).</td></tr></table>
-<div class="warn"><b>לעולם לא מעלים</b> את <code>ca/</code>, קבצי <code>.key</code>, <code>kidwatch.db</code> או <code>/etc/kotis.env</code> ל-GitHub — בייחוד לא לריפו ציבורי, גם לא מוצפנים. הריפו כבר מוגדר להתעלם מהם.</div>
-<ul><li>התקנה ועדכון <b>לא מוחקים</b> מפתחות או נתונים — הם נוגעים רק בקבצי התוכנה.</li><li>אם המפתח אבד — לא אסון: יוצרים תעודה חדשה ומתקינים אותה מחדש במכשירים; החוקים והמכסות נשארים.</li></ul>
-<h2>גיבוי מוצפן (מומלץ פעם בשבוע ואחרי שינוי גדול)</h2>
+<h1 class="pb">17. גיבוי</h1>
+<p><b>מה שווה לגבות:</b> קובץ המסד <code>/opt/kotis/kidwatch.db</code> — שמות המכשירים והשיוך לילדים, חסימות, מכסות, התראות ורשימת המעקב. אם הוא אובד, מגדירים הכול מחדש.</p>
+<p><b>המפתחות אינם חיוניים.</b> כל שרת יוצר מפתח תעודה משלו, ואם הוא אובד נוצר חדש. המחיר היחיד: להתקין מחדש את התעודה במכשירי המשפחה כדי שהודעות חסימה באתרי HTTPS יוצגו שוב. חסימות, מכסות והלוח לא מושפעים.</p>
+<h2>הדרך הפשוטה — Proxmox</h2>
+<p>Datacenter ← Backup ← Add: הקונטיינר <code>network-control</code>, שבועי, מצב Snapshot, שמירת 4 אחרונים, ליעד על דיסק/NAS אחר. בנוסף: בקונטיינר ← Options ← <b>Protection = Yes</b>. זה מכסה הכול, כולל המסד.</p>
+<h2>Linux / Windows — גיבוי ידני של המסד</h2>
+<p>מעתיקים את <code>kidwatch.db</code> (כשהשירות כבוי, או בכל זמן — זה קובץ קטן) למקום אחר. אם רוצים קובץ מוצפן שמכיל גם את המפתחות:</p>
 <pre>curl -fsSL -O https://raw.githubusercontent.com/kuti277/kotis-network-monitor/main/dist/kotis-backup.sh
-curl -fsSL -O https://raw.githubusercontent.com/kuti277/kotis-network-monitor/main/dist/kotis-restore.sh
 sudo bash kotis-backup.sh</pre>
-<p>הסקריפט שואל <b>סיסמת גיבוי</b> (לפחות 10 תווים) ויוצר קובץ <code>kotis-backup-….tar.gz.enc</code> ב-<code>/root/kotis-backups</code>, מוצפן AES-256, ובו המפתחות, הסיסמאות, המסד והמדיה.</p>
-<div class="ok"><b>סיסמת הגיבוי אינה נשמרת בשום מקום.</b> שמרו אותה במנהל סיסמאות (Bitwarden / 1Password / KeePass) ובעותק מודפס בכספת. בלעדיה אי אפשר לפתוח את הגיבוי. את הקובץ המוצפן <b>בטוח להעלות</b> למקום פרטי: דיסק חיצוני, Google Drive / OneDrive פרטי, או ריפו GitHub <b>פרטי</b>. שמרו שני עותקים במקומות שונים.</div>
-<h2>שחזור (שרת חדש או אחרי תקלה)</h2>
-<pre>sudo bash kotis-install.sh
-sudo bash kotis-restore.sh kotis-backup-….tar.gz.enc</pre>
-<h2>Proxmox: הגנה נוספת</h2>
-<ul><li><b>גיבוי הקונטיינר:</b> Datacenter ← Backup ← Add. בוחרים את <code>network-control</code>, שבועי, מצב Snapshot, שמירת 4 אחרונים, ליעד על דיסק/NAS אחר.</li>
-<li><b>מניעת מחיקה בטעות:</b> בקונטיינר ← Options ← <b>Protection = Yes</b>.</li>
-<li><b>Linux:</b> הגנה על קובץ המפתח: <code>sudo chattr +i /opt/kotis/ca/ca.key</code> (ביטול: <code>-i</code>).</li></ul>
-<table><tr><th>רשימת בדיקה</th></tr><tr><td><ul class="chk"><li>סיסמת הלוח הוחלפה</li><li>סיסמת הגיבוי נשמרה במנהל סיסמאות</li><li>גיבוי ראשון נוצר והועתק למקום שני</li><li>גיבוי שבועי של הקונטיינר ב-Proxmox + Protection</li></ul></td></tr></table>
+<p>שחזור: <code>sudo bash kotis-install.sh</code> ואז <code>sudo bash kotis-restore.sh קובץ.tar.gz.enc</code>. סיסמת הגיבוי אינה נשמרת בשום מקום — רשמו אותה במנהל סיסמאות. את הקובץ המוצפן בטוח להעלות לענן פרטי.</p>
+<div class="warn">לא מעלים את <code>ca/</code>, קבצי <code>.key</code> או <code>kidwatch.db</code> ל-GitHub, בייחוד לא לריפו ציבורי. התקנה ועדכון גרסה לא מוחקים נתונים.</div>
 
 <h1 class="pb">18. כרטיס חירום: איך מחזירים הכול לרגיל</h1>
 <div class="warn" style="font-size:13pt">
